@@ -1,0 +1,23 @@
+[Unit]
+Description=Redroid Phase 6 host and Gateway metrics exporter
+After=network-online.target nginx.service redroid-cloud-api.service redroid-cloud-bridge.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+EnvironmentFile=/etc/redroid-cloud/bridge.env
+EnvironmentFile=/etc/redroid-cloud/observability/phase6.env
+Environment=RC_EXPORTER_HOST=127.0.0.1
+Environment=RC_EXPORTER_PORT=9200
+ExecStart=/opt/redroid-cloud/runtime/node/bin/node /etc/redroid-cloud/observability/host-exporter.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=/etc/redroid-cloud/tls
+
+[Install]
+WantedBy=multi-user.target

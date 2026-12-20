@@ -1,0 +1,23 @@
+{
+  "name": "@redroid/cli",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "redroid": "./dist/main.js"
+  },
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@redroid/mcp-tools": "workspace:*",
+    "@redroid/shared": "workspace:*",
+    "zod": "^4.4.3"
+  }
+}

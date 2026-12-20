@@ -1,0 +1,36 @@
+[
+  {
+    "name": "touch-down-slot0-center",
+    "direction": "c2s",
+    "hex": "01000080008000ff0001",
+    "decoded": {
+      "type": "TOUCH",
+      "action": "down",
+      "slot": 0,
+      "x": 32768,
+      "y": 32768,
+      "pressure": 255,
+      "epoch": 1
+    }
+  },
+  {
+    "name": "touch-up-slot9-corners",
+    "direction": "c2s",
+    "hex": "0101090000ffff000000",
+    "decoded": {
+      "type": "TOUCH",
+      "action": "up",
+      "slot": 9,
+      "x": 0,
+      "y": 65535,
+      "pressure": 0,
+      "epoch": 0
+    }
+  },
+  {
+    "name": "touch-slot-10-invalid",
+    "direction": "c2s",
+    "hex": "01000a00000000000000",
+    "invalid": true
+  }
+]

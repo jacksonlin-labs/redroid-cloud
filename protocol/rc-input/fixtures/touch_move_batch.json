@@ -1,0 +1,96 @@
+[
+  {
+    "name": "move-batch-n1",
+    "direction": "c2s",
+    "hex": "02000701000001000203",
+    "decoded": {
+      "type": "TOUCH_MOVE_BATCH",
+      "epoch": 7,
+      "points": [
+        {
+          "slot": 0,
+          "x": 1,
+          "y": 2,
+          "pressure": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "move-batch-n10",
+    "direction": "c2s",
+    "hex": "02ffff0a000000ffffff010000ffffff020000ffffff030000ffffff040000ffffff050000ffffff060000ffffff070000ffffff080000ffffff090000ffffff",
+    "decoded": {
+      "type": "TOUCH_MOVE_BATCH",
+      "epoch": 65535,
+      "points": [
+        {
+          "slot": 0,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 1,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 2,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 3,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 4,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 5,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 6,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 7,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 8,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        },
+        {
+          "slot": 9,
+          "x": 0,
+          "y": 65535,
+          "pressure": 255
+        }
+      ]
+    }
+  },
+  {
+    "name": "move-batch-n0-invalid",
+    "direction": "c2s",
+    "hex": "02000100",
+    "invalid": true
+  }
+]

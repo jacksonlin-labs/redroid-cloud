@@ -1,0 +1,44 @@
+#!/bin/zsh
+set -euo pipefail
+
+script_dir=${0:A:h}
+local_port=${REDROID14_LOCAL_PORT:-15555}
+serial="127.0.0.1:${local_port}"
+tunnel_pid=
+
+cleanup() {
+  if [[ -n "$tunnel_pid" ]]; then
+    kill "$tunnel_pid" 2>/dev/null || true
+    wait "$tunnel_pid" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT INT TERM
+
+if ! nc -z 127.0.0.1 "$local_port" 2>/dev/null; then
+  ssh \
+    -o ExitOnForwardFailure=yes \
+    -N \
+    -L "${local_port}:127.0.0.1:5555" \
+    "${REDROID_SSH_HOST:-redroid-host}" &
+  tunnel_pid=$!
+
+  for _ in {1..50}; do
+    if nc -z 127.0.0.1 "$local_port" 2>/dev/null; then
+      break
+    fi
+    sleep 0.1
+  done
+fi
+
+if ! nc -z 127.0.0.1 "$local_port" 2>/dev/null; then
+  print -u2 "ADB tunnel did not become ready on ${serial}"
+  exit 1
+fi
+
+adb connect "$serial" >/dev/null
+
+exec "$script_dir/scrcpy" \
+  --serial "$serial" \
+  --audio-buffer=100 \
+  --video-buffer=100 \
+  "$@"

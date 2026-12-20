@@ -1,0 +1,131 @@
+groups:
+  - name: redroid-cloud-observability-entry
+    rules:
+      - alert: RedroidGatewayUnavailable
+        expr: probe_success{job="redroid-gateway"} == 0
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          summary: Redroid HTTPS Gateway unavailable
+          runbook: docs/platform/lan-test-deployment.md#6-一次操作回滚
+      - alert: RedroidTlsExpiryP1
+        expr: probe_ssl_earliest_cert_expiry{job="redroid-gateway"} - time() <= 7 * 24 * 3600
+        for: 5m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Redroid Gateway certificate expires within 7 days }
+      - alert: RedroidTlsExpiryNoGo
+        expr: probe_ssl_earliest_cert_expiry{job="redroid-gateway"} - time() <= 14 * 24 * 3600
+        for: 5m
+        labels: { severity: P2, phase: "6" }
+        annotations:
+          {
+            summary: Redroid Gateway certificate is inside the Phase 6 No-Go window,
+          }
+      - alert: RedroidGatewayHttp5xxBudget
+        expr: |
+          sum(increase(redroid_cloud_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(increase(redroid_cloud_http_requests_total[5m])), 1) > 0.01
+        for: 5m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Platform 5xx ratio exceeded 1% for five minutes }
+
+  - name: redroid-cloud-observability-control-plane
+    rules:
+      - alert: RedroidPlatformDatabaseMetricsUnavailable
+        expr: redroid_cloud_database_metrics_available == 0
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Platform operational database metrics unavailable }
+      - alert: RedroidControlSessionOrphaned
+        expr: redroid_cloud_control_sessions{state="orphaned"} > 0
+        for: 1m
+        labels: { severity: P1, phase: "6" }
+        annotations: { summary: One or more control sessions are orphaned }
+      - alert: RedroidPlatformOperationFailureIncrease
+        expr: delta(redroid_cloud_operations{state="failed"}[5m]) > 0
+        labels: { severity: P1, phase: "6" }
+        annotations: { summary: Platform operation failure count increased }
+      - alert: RedroidPlatformOperationPending
+        expr: redroid_cloud_operations{state="pending"} > 0
+        for: 5m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Platform operation remained pending beyond five minutes }
+      - alert: RedroidAuditOutboxFailed
+        expr: redroid_cloud_audit_outbox{state="failed"} > 0
+        for: 1m
+        labels: { severity: P1, phase: "6" }
+        annotations: { summary: Audit outbox contains failed deliveries }
+      - alert: RedroidAuditOutboxOldestPending
+        expr: redroid_cloud_audit_outbox_oldest_pending_seconds > 300
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Audit outbox oldest pending item exceeds five minutes }
+      - alert: RedroidControllerReconcileUnavailable
+        expr: redroid_controller_reconcile_available == 0
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations: { summary: Controller reconcile observation unavailable }
+      - alert: RedroidControllerReconcileStale
+        expr: time() - redroid_controller_reconcile_last_success_timestamp_seconds > 90
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Controller reconcile has not succeeded within 90 seconds }
+      - alert: RedroidControllerOwnershipFinding
+        expr: sum(redroid_controller_reconcile_findings{severity="error"}) > 0
+        for: 1m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Controller reports an error-severity reconcile finding }
+      - alert: RedroidControllerMetricsUnavailable
+        expr: redroid_controller_control_metrics_available == 0
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations: { summary: Controller control-plane metrics unavailable }
+
+  - name: redroid-cloud-observability-host
+    rules:
+      - alert: RedroidPhase6ComponentUnavailable
+        expr: redroid_cloud_component_up == 0
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          {
+            summary: "Redroid Phase 6 component unavailable: {{ $labels.component }}",
+          }
+      - alert: RedroidPhase6SoakCollectorStopped
+        expr: |
+          redroid_cloud_soak_unit_active == 0
+          unless on(duration) redroid_cloud_soak_summary_pass == 1
+        for: 2m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          {
+            summary: "Redroid Phase 6 {{ $labels.duration }} soak collector stopped",
+          }
+      - alert: RedroidPhase6Synthetic
+        expr: redroid_cloud_synthetic_alert == 1
+        labels: { severity: P3, phase: "6", synthetic: "true" }
+        annotations: { summary: Safe Phase 6 synthetic alert }
+      - alert: RedroidHostDiskLow
+        expr: |
+          node_filesystem_avail_bytes{mountpoint=~"/|/var/lib/redroid.*"}
+          / node_filesystem_size_bytes{mountpoint=~"/|/var/lib/redroid.*"} < 0.15
+        for: 5m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Redroid host filesystem has less than 15% free space }
+      - alert: RedroidHostInodesLow
+        expr: |
+          node_filesystem_files_free{mountpoint=~"/|/var/lib/redroid.*"}
+          / node_filesystem_files{mountpoint=~"/|/var/lib/redroid.*"} < 0.15
+        for: 5m
+        labels: { severity: P1, phase: "6" }
+        annotations:
+          { summary: Redroid host filesystem has less than 15% free inodes }

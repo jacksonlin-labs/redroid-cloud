@@ -1,0 +1,29 @@
+{
+  "contractVersion": "3.7.9",
+  "source": "STF v3.7.9 control-service.js and lib/units/websocket/index.js",
+  "oneWay": [
+    "input.gestureStart",
+    "input.gestureStop",
+    "input.touchDown",
+    "input.touchMove",
+    "input.touchUp",
+    "input.touchCommit",
+    "input.touchReset",
+    "input.keyDown",
+    "input.keyUp",
+    "input.keyPress",
+    "input.type",
+    "display.rotate"
+  ],
+  "transactions": [
+    "clipboard.paste",
+    "clipboard.copy",
+    "shell.command",
+    "device.install",
+    "device.uninstall",
+    "browser.open",
+    "connect.start",
+    "connect.stop"
+  ],
+  "contentFieldsCommitted": false
+}

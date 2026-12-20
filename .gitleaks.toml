@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Immutable artifact digests and an explicit test-only mutation token"
+regexTarget = "secret"
+regexes = [
+  '''2fe49fe877fb0eb43e515dd53cc92d5e3ac3034a49f50d958caa2ef91e55e65a''',
+  '''5b19da348ee04021cf2110f1c73412fe33156703ea4c02f0aea03da5f7004791''',
+  '''aa4a1393032cca80eccd7365d80ed99574d9a728a2539e5521c1f18541c3ab5a''',
+  '''0123456789abcdef0123456789abcdef''',
+  '''ad6fd8ec7d9cdbc6856e0f3bd51ed06ebdde3d76ecbc71e886ed4314c3e9bfda''',
+  '''a3e654caad74faed03cd5ead057a989e06f507778cda678e5d3b9772e0092f1c''',
+]

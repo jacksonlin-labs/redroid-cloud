@@ -1,0 +1,16 @@
+User UserInfo{0:机主:c13}:
+  Accounts: 0
+  
+  AccountId, Action_Type, timestamp, UID, TableName, Key
+  Accounts History
+  -1,action_called_account_add,2026-09-17 15:27:47,10051,accounts,0
+  -1,action_called_account_add,2026-09-17 23:53:56,10051,accounts,1
+  
+  Active Sessions: 0
+  
+  RegisteredServicesCache: 2 services
+    ServiceInfo: AuthenticatorDescription {type=com.google}, ComponentInfo{com.google.android.gms/com.google.android.gms.auth.account.authenticator.GoogleAccountAuthenticatorService}, uid 10054
+    ServiceInfo: AuthenticatorDescription {type=clockwork.accounts}, ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.tcs.wearable.TcsAccountAuthenticatorService}, uid 10054
+  
+  Account visibility:
+  

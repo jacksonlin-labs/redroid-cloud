@@ -1,0 +1,32 @@
+{
+  "_comment": "MC-T4-fix-2. reDroid's gralloc.gbm.so hands HAL formats above RGBA_1010102 (other than YV12) to gbm as fourcc 0, gbm allocates anyway, and gralloc_gbm_bo_create then divides the stride by gralloc_gbm_get_bpp() == 0: SIGFPE in the allocator service, which restarts surfaceflinger and system_server. R_8 (hwui's alpha-8 hardware-bitmap probe, e.g. the Google app) and YCBCR_P010 (Codec2's probe at every boot) both take that path. The patch makes that branch free the handle and return NULL, so the caller sees an unsupported format instead of a crash. Offsets are file offsets (vaddr - 0x1000, second PT_LOAD). Read by internal/imagebuild and by build.sh; docs/mobile/reports/2026-09-29-gralloc-调查.md.",
+  "path": "/vendor/lib64/hw/gralloc.gbm.so",
+  "inputSha256": "f06f7b2e6d84d3a8f81a91b32d1227c0f3cf6d2cd997ddfbdf399e796b731621",
+  "outputSha256": "7b73e74d6d1cf48da1122787e1aaf1e7472fc6a3b21f3cab61e097bad30496ed",
+  "unpatched": [
+    {
+      "sha256": "27361b3d69b29908def38a8d88bdbe4356c5526d1fb9eade4a20cdb39a07b078",
+      "note": "redroid/redroid:8.1.0-latest ships a different build. Android 8.1 has neither trigger (hwui's alpha-8 hardware-bitmap probe, Codec2's P010 probe), so it is copied through unchanged rather than refused."
+    }
+  ],
+  "patches": [
+    {
+      "offset": 21920,
+      "old": "4885c074554989c7",
+      "new": "4989c74d85ff7452",
+      "note": "vaddr 0x65a0: test rax; je 65fa; mov rax,r15 -> mov rax,r15; test r15; je 65fa - r15 is set (NULL or the handle) whenever 65fa runs"
+    },
+    {
+      "offset": 22010,
+      "old": "4531ffe9df010000",
+      "new": "e9a9010000909090",
+      "note": "vaddr 0x65fa: xor r15d; jmp 67e1 -> jmp 67a8, the existing native_handle_delete(r15); return NULL path (a no-op for NULL)"
+    },
+    {
+      "offset": 22024,
+      "old": "7507",
+      "new": "75f0",
+      "note": "vaddr 0x6608: format > 0x2b and not YV12: jne 6611 (fourcc 0, allocate) -> jne 65fa (free the handle, fail)"
+    }
+  ]
+}

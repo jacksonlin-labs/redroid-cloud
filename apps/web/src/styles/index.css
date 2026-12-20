@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  html {
+    @apply overflow-x-hidden;
+  }
+  body {
+    @apply min-h-svh w-full bg-background text-foreground has-[div[data-variant='inset']]:bg-sidebar;
+  }
+
+  /* Override Radix scroll locking for sticky headers */
+  body[data-scroll-locked] {
+    overflow: unset !important;
+  }
+
+  /* Cursor pointer for buttons */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Prevent focus zoom on mobile devices */
+  @media screen and (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+@utility no-scrollbar {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@utility faded-bottom {
+  @apply after:pointer-events-none after:absolute after:inset-s-0 after:bottom-0 after:hidden after:h-32 after:w-full after:rounded-b-2xl after:bg-[linear-gradient(180deg,transparent_10%,var(--background)_70%)] md:after:block;
+}
+
+/* styles.css */
+.CollapsibleContent {
+  overflow: hidden;
+}
+.CollapsibleContent[data-state="open"] {
+  animation: slideDown 300ms ease-out;
+}
+.CollapsibleContent[data-state="closed"] {
+  animation: slideUp 300ms ease-out;
+}
+
+@layer components {
+  .workspace-grid {
+    display: grid;
+    height: 100%;
+    min-height: 0;
+    grid-template-columns:
+      minmax(18.75rem, var(--workspace-screen-width)) 0.375rem
+      minmax(28rem, 1fr);
+    grid-template-rows:
+      var(--workspace-tools-height, minmax(0, 1fr)) 0.375rem
+      var(--workspace-bottom-height);
+    grid-template-areas:
+      "screen vertical tools"
+      "horizontal horizontal horizontal"
+      "bottom bottom bottom";
+  }
+
+  .workspace-screen {
+    grid-area: screen;
+  }
+
+  .workspace-tools {
+    grid-area: tools;
+  }
+
+  .workspace-bottom {
+    grid-area: bottom;
+  }
+
+  .workspace-resizer {
+    position: relative;
+    z-index: 10;
+    background: var(--border);
+    touch-action: none;
+    transition: background-color 150ms ease-out;
+  }
+
+  .workspace-resizer::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem;
+  }
+
+  .workspace-resizer:hover,
+  .workspace-resizer:focus-visible {
+    background: var(--primary);
+    outline: none;
+  }
+
+  .workspace-resizer-vertical {
+    grid-area: vertical;
+    cursor: col-resize;
+  }
+
+  .workspace-resizer-horizontal {
+    grid-area: horizontal;
+    cursor: row-resize;
+  }
+
+  .workspace-grid-side-stack {
+    grid-template-areas:
+      "screen vertical tools"
+      "screen vertical horizontal"
+      "screen vertical bottom";
+  }
+
+  @media (max-width: 1023px) {
+    .workspace-grid {
+      height: auto;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 34rem 44rem var(--workspace-bottom-height);
+      /* Stacked on a narrow screen the panels scroll, so a collapsed track
+         would only clip them; both keep their natural height here. */
+      grid-template-areas:
+        "screen"
+        "tools"
+        "bottom";
+      gap: 0.5rem;
+    }
+
+    .workspace-grid-side-stack {
+      grid-template-areas:
+        "screen"
+        "tools"
+        "bottom";
+    }
+
+    .workspace-resizer {
+      display: none;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/*
+ * Workspace fullscreen puts the document element into fullscreen rather than
+ * the workspace itself, so dialogs, tooltips and toasts — all portalled to
+ * body — stay inside the fullscreen element and remain visible. The shell
+ * chrome is hidden here instead.
+ */
+:root[data-workspace-fullscreen] [data-slot="sidebar"],
+:root[data-workspace-fullscreen] header:has(+ #content) {
+  display: none;
+}
+
+:root[data-workspace-fullscreen] #content {
+  height: 100svh;
+  max-height: 100svh;
+  min-height: 0;
+}

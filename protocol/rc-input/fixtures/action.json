@@ -1,0 +1,29 @@
+[
+  {
+    "name": "action-back",
+    "direction": "c2s",
+    "hex": "07000801",
+    "decoded": {
+      "type": "ACTION",
+      "seq": 8,
+      "action": "BACK_OR_SCREEN_ON"
+    }
+  },
+  {
+    "name": "action-start-app",
+    "direction": "c2s",
+    "hex": "0700090714636f6d2e616e64726f69642e73657474696e6773",
+    "decoded": {
+      "type": "ACTION",
+      "seq": 9,
+      "action": "START_APP",
+      "packageName": "com.android.settings"
+    }
+  },
+  {
+    "name": "action-start-app-short-invalid",
+    "direction": "c2s",
+    "hex": "0700010703636f6d",
+    "invalid": true
+  }
+]

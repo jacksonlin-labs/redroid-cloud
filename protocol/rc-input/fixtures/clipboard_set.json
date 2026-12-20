@@ -1,0 +1,30 @@
+[
+  {
+    "name": "clipboard-set-paste",
+    "direction": "c2s",
+    "hex": "0600040100000004636c6970",
+    "decoded": {
+      "type": "CLIPBOARD_SET",
+      "seq": 4,
+      "paste": true,
+      "text": "clip"
+    }
+  },
+  {
+    "name": "clipboard-set-empty",
+    "direction": "c2s",
+    "hex": "0600000000000000",
+    "decoded": {
+      "type": "CLIPBOARD_SET",
+      "seq": 0,
+      "paste": false,
+      "text": ""
+    }
+  },
+  {
+    "name": "clipboard-set-len-over-invalid",
+    "direction": "c2s",
+    "hex": "060001000003ff71",
+    "invalid": true
+  }
+]

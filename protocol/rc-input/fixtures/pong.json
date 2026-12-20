@@ -1,0 +1,28 @@
+[
+  {
+    "name": "pong-echo",
+    "direction": "s2c",
+    "hex": "88000100000001",
+    "decoded": {
+      "type": "PONG",
+      "seq": 1,
+      "clientTs": 1
+    }
+  },
+  {
+    "name": "pong-max",
+    "direction": "s2c",
+    "hex": "88ffffffffffff",
+    "decoded": {
+      "type": "PONG",
+      "seq": 65535,
+      "clientTs": 4294967295
+    }
+  },
+  {
+    "name": "pong-truncated",
+    "direction": "s2c",
+    "hex": "880001000000",
+    "invalid": true
+  }
+]

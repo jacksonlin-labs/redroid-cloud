@@ -1,0 +1,49 @@
+[Unit]
+Description=Redroid Cloud Stream Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# sudo useradd --system --user-group --home-dir /nonexistent --shell /usr/sbin/nologin redroid-cloud-stream
+User=redroid-cloud-stream
+Group=redroid-cloud-stream
+UMask=0077
+WorkingDirectory=/opt/redroid-cloud/current
+EnvironmentFile=/etc/redroid-cloud/stream-gateway.env
+ExecStart=/opt/redroid-cloud/current/services/stream-gateway/stream-gateway-linux-amd64
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHostname=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+ProtectProc=invisible
+ProcSubset=pid
+RemoveIPC=true
+# Go enumerates interfaces over netlink; without it pion gathers no ICE
+# candidates ("netlinkrib: address family not supported by protocol").
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+LockPersonality=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+# Phones reach UDP 40000 from the client networks, which are host-specific:
+# redroid-cloud-stream-gateway.service.d/10-host.conf (IPAddressAllow=<cidr>...,
+# written by scripts/install/host-dropins.sh). Same networks as the bridge.
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,272 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1786262400000,
+      "tag": "0001_phase1_identity_rbac",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1786266000000,
+      "tag": "0002_phase1_auth_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1786348800000,
+      "tag": "0003_phase2_controller_mutations",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1786377600000,
+      "tag": "0004_phase3_stf_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1786419000000,
+      "tag": "0005_phase4_remote_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1786492800000,
+      "tag": "0006_phase5_stf_extended",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1786496400000,
+      "tag": "0007_phase5_role_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1786500000000,
+      "tag": "0008_phase5_advanced_input_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1786503600000,
+      "tag": "0009_phase5_file_upload_permission",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1787108400000,
+      "tag": "0010_groups_in_postgres",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1787112000000,
+      "tag": "0011_drop_stf_group_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1787115600000,
+      "tag": "0012_audit_canceled_result",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1787119200000,
+      "tag": "0013_system_settings_menu",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1787122800000,
+      "tag": "0014_api_token_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1787126400000,
+      "tag": "0015_adb_settings_menu",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1787130000000,
+      "tag": "0016_dedupe_settings_menu",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1787133600000,
+      "tag": "0017_adb_connections_menu",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1787137200000,
+      "tag": "0018_adb_endpoint_expiry",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1787140800000,
+      "tag": "0019_device_profiles_menu",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1787144400000,
+      "tag": "0020_menu_page_structure",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1787148000000,
+      "tag": "0021_adb_endpoint_permanent",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1787151600000,
+      "tag": "0022_selector_destructive_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1787155200000,
+      "tag": "0023_automation",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1787158800000,
+      "tag": "0024_automation_schedule_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1787162400000,
+      "tag": "0025_agent_model_providers",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1787166000000,
+      "tag": "0026_agent_run_guardrails",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1787169600000,
+      "tag": "0027_agent_run_observability",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1787173200000,
+      "tag": "0028_automation_webhook_deliveries",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1787176800000,
+      "tag": "0029_agent_run_control_session",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1787180400000,
+      "tag": "0030_agent_run_parent_task",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1787184000000,
+      "tag": "0031_automation_contents",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1787187600000,
+      "tag": "0032_agent_models_menu",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1787191200000,
+      "tag": "0033_agent_run_takeover",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1787194800000,
+      "tag": "0034_automation_instances_seen",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1787198400000,
+      "tag": "0035_platform_licenses",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1787202000000,
+      "tag": "0036_mobile_pairings",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1787205600000,
+      "tag": "0037_remote_adb_port",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1787209200000,
+      "tag": "0038_stf_retirement_cleanup",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "scroll-one-tile",
+    "direction": "c2s",
+    "hex": "05006400c80100ff000003",
+    "decoded": {
+      "type": "SCROLL",
+      "x": 100,
+      "y": 200,
+      "h": 256,
+      "v": -256,
+      "epoch": 3
+    }
+  },
+  {
+    "name": "scroll-bounds",
+    "direction": "c2s",
+    "hex": "050000fffff00010000000",
+    "decoded": {
+      "type": "SCROLL",
+      "x": 0,
+      "y": 65535,
+      "h": -4096,
+      "v": 4096,
+      "epoch": 0
+    }
+  },
+  {
+    "name": "scroll-h-under-invalid",
+    "direction": "c2s",
+    "hex": "0500000000efff00000000",
+    "invalid": true
+  }
+]

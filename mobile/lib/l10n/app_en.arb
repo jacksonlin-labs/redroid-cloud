@@ -1,0 +1,900 @@
+{
+  "appTitle": "Cloud phone",
+  "loginPlatformAddress": "Server address",
+  "loginRestoreDefault": "Restore default",
+  "loginUsername": "Account",
+  "loginPassword": "Password",
+  "loginSubmit": "Sign in",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginAddressInvalid": "Server address must be https",
+  "devicesTitle": "Devices",
+  "devicesSearch": "Search devices",
+  "logoutNotRevoked": "Signed out on this phone. The platform did not revoke this sign-in; remove it under Signed-in devices in the web console.",
+  "devicesLogout": "Sign out",
+  "devicesEmptyTitle": "No cloud phones assigned to you",
+  "devicesEmptyBody": "Ask an administrator to assign a device",
+  "devicesRetry": "Retry",
+  "devicesLoading": "Loading cloud phones",
+  "devicesRestoring": "Restoring session",
+  "deviceIdle": "Idle",
+  "deviceAndroidIdle": "Android {release} · Idle",
+  "@deviceAndroidIdle": {
+    "placeholders": {
+      "release": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceOccupied": "In use by {user}",
+  "@deviceOccupied": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceOccupiedUnknown": "In use by someone else",
+  "deviceStopped": "Stopped",
+  "deviceSelfElsewhere": "You are using this on another device",
+  "deviceReleaseElsewhere": "You are using this device on another terminal. Release it and connect here?",
+  "deviceReleaseElsewhereAck": "Cancel",
+  "deviceReleaseAndConnect": "Release and connect",
+  "deviceSelfHere": "In use here",
+  "connectAcquire": "Taking control",
+  "connectNegotiate": "Connecting",
+  "connectWait": "Waiting for picture",
+  "connectRetry": "Retry",
+  "connectBack": "Back to list",
+  "connectReconnecting": "Unstable network, reconnecting ({attempt}/3)",
+  "@connectReconnecting": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "connectHeld": "Disconnected, control kept",
+  "connectContinue": "Continue",
+  "streamFirstFrame": "First frame {milliseconds} ms",
+  "@streamFirstFrame": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "navKeyboard": "Keyboard",
+  "navBack": "Back",
+  "navHome": "Home",
+  "navRecents": "Recents",
+  "navMore": "Tools",
+  "qualitySmooth": "Smooth",
+  "qualityStandard": "Standard",
+  "qualityHigh": "High",
+  "qualityAuto": "Auto · {profile}",
+  "@qualityAuto": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "qualityAutomatic": "Auto",
+  "switchDevice": "Switch device",
+  "switchConfirm": "Release {current} and connect to {target}?",
+  "@switchConfirm": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "switchEmpty": "No device is available to switch to",
+  "toolScreenshot": "Screenshot",
+  "toolClipboard": "Clipboard",
+  "toolLink": "Open link",
+  "toolLinkHint": "https://",
+  "toolReboot": "Reboot",
+  "toolRebootBody": "Reboot this cloud phone?",
+  "toolRebootConfirm": "Reboot",
+  "toolChannelClosed": "Tool channel closed. Tap to retry",
+  "toolPasteLocal": "Paste this phone's clipboard to the cloud phone",
+  "toolClipboardEmpty": "No cloud clipboard items yet",
+  "toolCopy": "Copy",
+  "toolUploadPercent": "Uploading {percent}%",
+  "@toolUploadPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "toolSavedTo": "Saved to {path}",
+  "@toolSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "toolInstall": "Install",
+  "toolUpload": "Upload",
+  "toolApps": "Apps",
+  "toolLaunch": "Launch",
+  "toolStop": "Stop",
+  "toolUninstall": "Uninstall",
+  "toolUninstallBody": "Uninstall {name}?",
+  "@toolUninstallBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolClearData": "Clear data",
+  "toolClearTitle": "Clear data for {name}?",
+  "@toolClearTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolClearConsequence": "The app goes back to a fresh install: accounts, settings and cache are deleted. This cannot be undone",
+  "toolUninstallConsequence": "The app and its data are removed from the cloud phone",
+  "toolLaunched": "Opened {name}",
+  "@toolLaunched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolStopped": "Stopped {name}",
+  "@toolStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolCleared": "Cleared data for {name}",
+  "@toolCleared": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolUninstalled": "Uninstalled {name}",
+  "@toolUninstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolAppCount": "{count, plural, =1{1 app} other{{count} apps}}",
+  "@toolAppCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolAppSearch": "Search apps",
+  "toolAppsEmpty": "No apps installed on this cloud phone yet",
+  "moreSound": "Sound",
+  "moreVolumeUp": "Volume up",
+  "moreVolumeDown": "Volume down",
+  "morePower": "Power",
+  "morePaste": "Paste to cloud phone",
+  "moreDebug": "Debug panel",
+  "moreDisconnect": "Disconnect",
+  "moreRelease": "Release device",
+  "moreReleaseBody": "After release, others can use this cloud phone",
+  "moreReleaseConfirm": "Release",
+  "moreCancel": "Cancel",
+  "controlRevoked": "Control was revoked: {reason}",
+  "@controlRevoked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "debugFirstFrameFromTap": "First frame (from tap) {milliseconds} ms",
+  "@debugFirstFrameFromTap": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "debugRtt": "RTT {p50}/{p95}",
+  "@debugRtt": {
+    "placeholders": {
+      "p50": {
+        "type": "int"
+      },
+      "p95": {
+        "type": "int"
+      }
+    }
+  },
+  "debugVideo": "Video {width}×{height} {fps}fps {kbps}kbps (target {target}kbps)",
+  "@debugVideo": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "fps": {
+        "type": "int"
+      },
+      "kbps": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "debugLoss": "Loss {count}",
+  "@debugLoss": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "debugJitter": "jitter {milliseconds}ms",
+  "@debugJitter": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "debugDecoder": "Decoder {name}",
+  "@debugDecoder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "debugEpoch": "epoch {epoch}",
+  "@debugEpoch": {
+    "placeholders": {
+      "epoch": {
+        "type": "int"
+      }
+    }
+  },
+  "debugCopy": "Copy",
+  "statusDelay": "{milliseconds}ms",
+  "@statusDelay": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "qualitySwitching": "Switching quality",
+  "apiInvalidCredentials": "Wrong account or password",
+  "apiPasswordChangeRequired": "Change your password in the web console first",
+  "apiNotPermitted": "This account cannot control devices remotely",
+  "apiDeviceOccupied": "In use by {user}",
+  "@apiDeviceOccupied": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "apiDeviceOccupiedUnknown": "In use by someone else",
+  "apiJobActive": "An automation job is running. Try again later.",
+  "apiCapabilityUnsupported": "This device cannot be controlled from a phone",
+  "apiCapacityExhausted": "Too many connections. Try again later.",
+  "apiStreamTimeout": "The picture timed out. Try again.",
+  "apiDeviceUnavailable": "The device is stopped or offline",
+  "apiReleased": "Control released",
+  "apiHoldExpired": "Disconnected for over 90 seconds. Control was released.",
+  "apiReconnectExhausted": "The network is unstable and reconnect failed. Connect again.",
+  "apiScrcpyExited": "The picture service stopped. Connect again.",
+  "apiBackpressure": "The network is congested and the connection closed. Connect again.",
+  "apiGatewayShutdown": "The service is updating. Connect again later.",
+  "apiRevoked": "An administrator revoked control",
+  "apiUnknown": "Something went wrong ({code}). Try again.",
+  "@apiUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "apiTlsUntrusted": "The server certificate is not trusted. Reinstall the internal build.",
+  "apiUnreachable": "Cannot reach the server. Check that the phone and the server are on the same network.",
+  "tabDevices": "Devices",
+  "tabTasks": "Tasks",
+  "tabInbox": "Inbox",
+  "tabMe": "Me",
+  "tasksEmptyBody": "Scripts and agent tasks show up here",
+  "taskActive": "Active",
+  "taskEnded": "Finished",
+  "taskQueued": "Queued",
+  "taskRunning": "Running",
+  "taskPartial": "Partial",
+  "taskSucceeded": "Succeeded",
+  "taskFailed": "Failed",
+  "taskCancelled": "Cancelled",
+  "taskRunCount": "Run ({count})",
+  "@taskRunCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskTakeover": "Take over",
+  "taskNeedsTakeover": "Needs takeover",
+  "inboxEmptyBody": "Job results and announcements show up here",
+  "inboxEmpty": "No messages",
+  "inboxJobFinished": "Job finished",
+  "inboxAgentTakeover": "Needs takeover",
+  "inboxAgentFinished": "Agent task finished",
+  "inboxLicenseExpiring": "License expiring",
+  "inboxLicenseGrace": "License in grace",
+  "inboxLicenseExpired": "License expired",
+  "meEmptyBody": "Account, security, and about show up here",
+  "reloginForFeatures": "Sign in again to enable new features",
+  "placeholderTitle": "Coming soon",
+  "trustFingerprintMismatch": "The certificate fingerprint does not match. Connection stopped. Confirm the QR code comes from your platform.",
+  "welcomeBody": "Use your company's cloud phones",
+  "scanPair": "Scan to connect",
+  "addServerManually": "Add a server manually",
+  "consentLead": "I have read and agree to the",
+  "consentAnd": "and",
+  "termsTitle": "Terms",
+  "privacyTitle": "Privacy Policy",
+  "scanHint": "Scan the QR code on the web console",
+  "cameraRequired": "Camera access is required to scan",
+  "openSettings": "Open Settings",
+  "notPairQr": "This is not a pairing QR code",
+  "qrUnsupported": "This QR code version is not supported. Update the app.",
+  "qrMalformed": "This QR code is incomplete. Scan it again.",
+  "connectVerify": "Check certificate",
+  "connectLogin": "Sign in",
+  "connectDone": "Done",
+  "rescan": "Scan again",
+  "goBack": "Back",
+  "nextStep": "Next",
+  "fingerprintTitle": "Check the certificate fingerprint",
+  "fingerprintBody": "Ask an administrator to confirm this fingerprint matches System, then Mobile, on the web console.",
+  "fingerprintMatch": "Matches, continue",
+  "fingerprintReject": "Does not match",
+  "setNewPassword": "Set a new password",
+  "newPassword": "New password",
+  "confirmPassword": "Confirm password",
+  "firstLoginPassword": "Set a new password to finish signing in",
+  "passwordTooShort": "Use at least 8 characters",
+  "passwordMismatch": "The passwords do not match",
+  "passwordUnchanged": "The new password must be different",
+  "biometricTitle": "Unlock {product} with Face ID?",
+  "@biometricTitle": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricEnable": "Turn on",
+  "biometricLater": "Not now",
+  "biometricRequired": "Your administrator requires this",
+  "apiPairingInvalid": "This QR code has expired. Generate a new one on the web console.",
+  "apiTrustUnavailable": "The server has no certificate configured. Contact an administrator.",
+  "meAccount": "Account and security",
+  "meChangePassword": "Change password",
+  "meLoginDevices": "Signed-in devices",
+  "meAppLock": "App lock",
+  "meIdleLock": "Lock after idle",
+  "meIdleMinutes": "{minutes} min",
+  "@meIdleMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mePrefs": "Preferences",
+  "meQuality": "Default quality",
+  "meNavMode": "Navigation",
+  "meNavBar": "Bar",
+  "meNavSide": "Side",
+  "meNavBall": "Bubble",
+  "meNavImmersive": "Immersive",
+  "meHaptics": "Haptics",
+  "meLanguage": "Language",
+  "meFollowSystem": "System",
+  "languageNameZh": "Chinese",
+  "meAppearance": "Appearance",
+  "meAppearanceLight": "Light",
+  "meAppearanceDark": "Dark",
+  "meSupport": "Support",
+  "meDiagnostics": "Upload diagnostics",
+  "meDiagnosticsNote": "Note",
+  "meDiagnosticsSend": "Upload",
+  "meDiagnosticsShare": "Share",
+  "meDiagnosticsSent": "Diagnostics uploaded",
+  "meDiagnosticsTooBig": "The package is larger than 5 MB. Contact an administrator.",
+  "meContact": "Contact support",
+  "meContactBody": "Contact your administrator",
+  "meAbout": "About",
+  "meServers": "Servers",
+  "meAddServer": "Add a server",
+  "meAdmin": "Admin overview",
+  "adminInstances": "Instances",
+  "adminMobile": "Mobile devices",
+  "adminForceRelease": "Force release",
+  "adminForceBody": "Force-release this session? The other side disconnects now.",
+  "compatiblePlatform": "This platform is older, so some features are unavailable",
+  "meThisDevice": "This device",
+  "meRevoke": "Revoke",
+  "meNoDevices": "No other signed-in devices",
+  "meDeleteServer": "The server you are using cannot be removed",
+  "mePlatformVersion": "Platform",
+  "meLicense": "License",
+  "meCheckUpdate": "Check for updates",
+  "meUpToDate": "You are up to date",
+  "meOpenSource": "Open-source licenses",
+  "mePasswordChanged": "Password updated",
+  "meCrashTitle": "The app closed unexpectedly",
+  "meCrashBody": "Upload a diagnostics package?",
+  "meCrashUpload": "Upload",
+  "meCrashSkip": "Not now",
+  "lockUnlock": "Unlock",
+  "lockReason": "Unlock to keep using the cloud phone",
+  "screenCaptured": "The picture is hidden while the screen is recorded",
+  "forceUpdateTitle": "Update to {version} to keep using the app",
+  "@forceUpdateTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "forceUpdateAction": "Update",
+  "forceUpdateTestFlight": "Open TestFlight",
+  "updateChecksumFailed": "The update file failed its check. Try again.",
+  "filterAll": "All",
+  "filterIdle": "Idle",
+  "filterMine": "Mine",
+  "filterElsewhere": "Other device",
+  "filterBusy": "In use",
+  "filterStopped": "Stopped",
+  "filterOffline": "Offline",
+  "filterEmpty": "Nothing matches",
+  "filterClear": "Clear filters",
+  "groupAll": "All groups",
+  "pinDevice": "Add to favorites",
+  "unpinDevice": "Remove from favorites",
+  "renameDevice": "Set alias",
+  "saveAlias": "Save",
+  "detailConnect": "Connect",
+  "detailResume": "Continue",
+  "detailInUse": "{user} is using it",
+  "@detailInUse": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "detailQuick": "Shortcuts",
+  "detailInstall": "Install app",
+  "detailUpload": "Upload file",
+  "detailApps": "Apps",
+  "detailReboot": "Restart",
+  "detailInfo": "Info",
+  "detailAndroid": "Android",
+  "detailSpec": "Spec",
+  "detailResolution": "Resolution",
+  "detailGroups": "Groups",
+  "detailInstance": "Instance ID",
+  "detailUptime": "Uptime",
+  "detailSession": "Session",
+  "detailRelease": "Release",
+  "detailMissing": "—",
+  "connectCaption": "LAN · Auto quality",
+  "coachNav": "The bar is the cloud phone navigation",
+  "coachTools": "More tools are here",
+  "coachStatus": "Tap the top of the screen for the status",
+  "coachSkip": "Skip",
+  "coachNext": "Next",
+  "deviceCount": "{count} devices",
+  "@deviceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewCards": "Card view",
+  "viewGrid": "Grid view",
+  "sectionPinned": "Favorites",
+  "sectionAllDevices": "All devices",
+  "deviceDetails": "View details",
+  "deviceLastUsed": "Last used {when}",
+  "@deviceLastUsed": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "timeJustNow": "just now",
+  "timeMinutesAgo": "{minutes} min ago",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "yesterday {time}",
+  "@timeYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMonthDay": "{month}/{day}",
+  "@timeMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "filterGroup": "Group",
+  "reloginAction": "Sign in again",
+  "reloginBody": "Your sign-in predates this version, so tools, tasks and admin are off",
+  "deviceReleaseMine": "Release",
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Use your company platform account",
+  "loginForgot": "Forgot your password? Ask an administrator to reset it",
+  "loginOtherServer": "Use another server",
+  "meTitle": "Me",
+  "meSwitchServer": "Switch",
+  "meAdminSummary": "License, capacity and active sessions",
+  "toolCopied": "Copied",
+  "apiBadResponse": "The server replied with data this App cannot read. Check the platform version.",
+  "biometricTitleAndroid": "Unlock {product} with your fingerprint?",
+  "@biometricTitleAndroid": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "coachDone": "Got it",
+  "coachStep": "{step}/{total}",
+  "@coachStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "moreDisconnectHint": "Keeps control for 90 s",
+  "toolQuality": "Quality",
+  "connectBackToList": "Back to devices",
+  "toolInstalling": "Installing…",
+  "toolInstalled": "Installed",
+  "toolFailed": "Failed: {reason}",
+  "@toolFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "toolRebooting": "The cloud phone is restarting. Connect again in about a minute.",
+  "jobStarted": "Started on {count} device(s)",
+  "@jobStarted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxToday": "Today",
+  "inboxYesterday": "Yesterday",
+  "inboxEarlier": "Earlier",
+  "adminLicense": "License",
+  "adminCapacity": "Host capacity",
+  "adminSessions": "Active sessions",
+  "adminNoSessions": "No one is using a device",
+  "adminCpu": "CPU",
+  "adminMemory": "Memory",
+  "adminDisk": "Disk",
+  "adminCores": "{used} / {total} cores",
+  "@adminCores": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGb": "{used} / {total} GB",
+  "@adminGb": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adminCount": "{used} / {total}",
+  "@adminCount": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adminExpires": "Expires {date}",
+  "@adminExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNoExpiry": "No expiry",
+  "adminEditionStandard": "Standard",
+  "adminEditionProfessional": "Professional",
+  "adminEditionEnterprise": "Enterprise",
+  "adminUnlicensed": "Not licensed",
+  "adminStateValid": "Valid",
+  "adminStateExpiring": "Expiring",
+  "adminStateGrace": "Grace period",
+  "adminStateExpired": "Expired",
+  "adminStateInvalid": "Invalid",
+  "adminSessionYou": "You · {duration}",
+  "@adminSessionYou": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSessionOther": "Another user · {duration}",
+  "@adminSessionOther": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMinutes": "{minutes} min",
+  "@adminMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "adminHours": "{hours} h {minutes} min",
+  "@adminHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "adminReleased": "Released",
+  "taskNew": "New",
+  "taskNewScript": "Run script",
+  "taskNewAgent": "Agent task",
+  "taskEmptyActive": "Nothing is running",
+  "taskEmptyEnded": "No finished tasks yet",
+  "taskDevices": "{count, plural, =1{1 device} other{{count} devices}}",
+  "@taskDevices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskOkCount": "{count} succeeded",
+  "@taskOkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskFailedCount": "{count} failed",
+  "@taskFailedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskCancelledCount": "{count} cancelled",
+  "@taskCancelledCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskPendingCount": "{count} waiting",
+  "@taskPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskRunningCount": "{count} running",
+  "@taskRunningCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskScriptJob": "Script job",
+  "taskBudgetExhausted": "Budget used up",
+  "jobActionInstall": "Install app",
+  "jobActionUninstall": "Uninstall app",
+  "jobActionLaunch": "Open app",
+  "jobActionStop": "Stop app",
+  "jobActionFilePush": "Push file",
+  "jobActionSettings": "Change setting",
+  "jobActionScreenshot": "Screenshot",
+  "jobActionReboot": "Reboot",
+  "jobDevices": "Devices",
+  "jobCancel": "Cancel job",
+  "jobCancelTitle": "Cancel this job?",
+  "jobCancelBody": "Devices that have not started will not run; running ones stop after the current step",
+  "jobCancelDone": "Job cancelled",
+  "jobStartedAt": "Started {time}",
+  "@jobStartedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "jobNotStarted": "Not started",
+  "jobLoadFailed": "Could not load the job",
+  "durationSeconds": "{seconds}s",
+  "@durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes}m {seconds}s",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "taskErrDeviceBusy": "Someone was using the device",
+  "taskErrLeaseTimeout": "Timed out waiting for the device",
+  "taskErrForbidden": "Not allowed",
+  "taskErrUnsupported": "The device does not support this",
+  "taskErrTimeout": "Timed out",
+  "taskErrStepFailed": "A step failed",
+  "runStepScript": "Choose a script",
+  "runStepDevices": "Choose devices",
+  "runSearchScripts": "Search scripts",
+  "runNoScripts": "No published scripts yet",
+  "runNoScriptsBody": "Scripts published in the web console appear here",
+  "runNext": "Next",
+  "runSelectAll": "Select all",
+  "runClearAll": "Clear",
+  "runNoDevices": "No idle devices",
+  "scriptVersion": "v{version}",
+  "@scriptVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "agentGoalLabel": "What should it do?",
+  "agentGoalHint": "Open Settings and switch the language to English",
+  "agentPickDevice": "On which device",
+  "agentModel": "Model",
+  "agentStart": "Start",
+  "agentNoModels": "No Agent model is set up, or the platform is too old",
+  "agentStarted": "Agent started",
+  "agentSteps": "Steps",
+  "agentNoSteps": "The Agent has not acted yet",
+  "agentCancel": "Stop task",
+  "agentCancelTitle": "Stop this Agent task?",
+  "agentCancelBody": "The Agent stops after its current step",
+  "agentCancelConfirm": "Stop",
+  "agentTokens": "{count} tokens",
+  "@agentTokens": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentLoadFailed": "Could not load the Agent task",
+  "durationUnderSecond": "<1s",
+  "toolClearBody": "Clear data for {name}? This cannot be undone",
+  "@toolClearBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "screenshotShare": "Share screenshot",
+  "updateNewVersion": "New: {version}",
+  "@updateNewVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAvailableTitle": "Version {version} is available",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateLater": "Later",
+  "agentThinking": "Thinking",
+  "lockFailed": "Not recognized, try again",
+  "lockLockedOut": "Too many attempts. Try later or sign out",
+  "lockNotSetUp": "This phone has no screen lock or fingerprint, so App lock cannot be used",
+  "lockUnavailable": "Could not open the system prompt. You can sign out",
+  "meLanguageChinese": "中文",
+  "@meLanguageChinese": {"description": "Always the endonym, in every locale"},
+  "meLanguageEnglish": "English",
+  "@meLanguageEnglish": {"description": "Always the endonym, in every locale"}
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "ping-normal",
+    "direction": "c2s",
+    "hex": "08000100000001",
+    "decoded": {
+      "type": "PING",
+      "seq": 1,
+      "clientTs": 1
+    }
+  },
+  {
+    "name": "ping-zero",
+    "direction": "c2s",
+    "hex": "08000000000000",
+    "decoded": {
+      "type": "PING",
+      "seq": 0,
+      "clientTs": 0
+    }
+  },
+  {
+    "name": "ping-extra-byte-invalid",
+    "direction": "c2s",
+    "hex": "0800010000000100",
+    "invalid": true
+  }
+]

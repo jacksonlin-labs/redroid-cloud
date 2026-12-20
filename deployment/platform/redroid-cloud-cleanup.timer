@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Redroid Cloud Platform session cleanup hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+Unit=redroid-cloud-cleanup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,29 @@
+User UserInfo{0:Owner:4c13}:
+  Accounts: 1
+    Account {name=user@example.com, type=com.google}
+  
+  AccountId, Action_Type, timestamp, UID, TableName, Key
+  Accounts History
+  -1,action_called_account_add,2026-09-17 23:26:36,10059,accounts,0
+  -1,action_called_account_add,2026-09-19 01:16:04,10059,accounts,1
+  1,action_account_add,2026-09-19 01:18:47,10057,accounts,2
+  1,action_clear_password,2026-09-19 01:18:47,10057,accounts,3
+  
+  Active Sessions: 0
+  
+  RegisteredServicesCache: 3 services
+    ServiceInfo: AuthenticatorDescription {type=com.google}, ComponentInfo{com.google.android.gms/com.google.android.gms.auth.account.authenticator.GoogleAccountAuthenticatorService}, uid 10057
+    ServiceInfo: AuthenticatorDescription {type=com.twitter.android.auth.login}, ComponentInfo{com.twitter.android/com.twitter.android.platform.TwitterAuthenticationService}, uid 10112
+    ServiceInfo: AuthenticatorDescription {type=clockwork.accounts}, ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.tcs.wearable.TcsAccountAuthenticatorService}, uid 10057
+  
+  Account visibility:
+    user@example.com
+      com.google.android.googlequicksearchbox, 2
+      com.google.android.apps.photos, 2
+      com.google.android.apps.wellbeing, 2
+      com.google.android.setupwizard, 2
+      com.google.android.apps.restore, 2
+      com.google.android.apps.docs, 2
+      com.google.android.gms, 2
+      com.google.android.apps.messaging, 2
+  

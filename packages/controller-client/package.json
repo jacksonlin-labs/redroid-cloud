@@ -1,0 +1,25 @@
+{
+  "name": "@redroid/controller-client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "ruby ../../scripts/generate-controller-openapi-types.rb && prettier --write src/generated/controller-openapi.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "check": "pnpm run generate && git diff --exit-code -- src/generated/controller-openapi.ts && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  }
+}

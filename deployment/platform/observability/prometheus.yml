@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["127.0.0.1:9093"]
+
+rule_files:
+  - /etc/prometheus/phase6-prometheus-rules.yml
+
+scrape_configs:
+  - job_name: redroid-platform
+    static_configs:
+      - targets: ["127.0.0.1:3000"]
+  - job_name: redroid-cloud-controller
+    static_configs:
+      - targets: ["127.0.0.1:8088"]
+  - job_name: redroid-cloud-observability-host
+    honor_labels: true
+    static_configs:
+      - targets: ["127.0.0.1:9200"]
+  - job_name: redroid-prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+  - job_name: redroid-alertmanager
+    static_configs:
+      - targets: ["127.0.0.1:9093"]

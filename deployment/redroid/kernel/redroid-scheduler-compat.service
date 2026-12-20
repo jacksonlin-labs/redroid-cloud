@@ -1,0 +1,12 @@
+[Unit]
+Description=reDroid host kernel compatibility
+After=sys-kernel-debug.mount
+Before=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/redroid-scheduler-compat
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

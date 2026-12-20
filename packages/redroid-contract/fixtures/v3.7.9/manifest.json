@@ -1,0 +1,40 @@
+{
+  "stfVersion": "3.7.9",
+  "captureMode": "mixed-explicit-provenance",
+  "liveProbeAuthorized": true,
+  "frozenSourceDigests": {
+    "/app/lib/units/provider/index.js": "sha256:d9fe96d13a0eafb721dc45cd7190be673f12b495826b1ecfd51bfa5525744715"
+  },
+  "redactedFields": [
+    "authorization",
+    "accessToken",
+    "cookie",
+    "ownerEmail",
+    "memberEmail",
+    "deviceNote"
+  ],
+  "fixtures": {
+    "syntheticNormalizedStructure": [
+      "rest/devices/list.success.redacted.json"
+    ],
+    "liveRedactedRawCapture": [
+      "rest/live-redacted/raw/acquire.conflict.response.json",
+      "rest/live-redacted/raw/group-device.conflict.response.json"
+    ],
+    "liveNormalizedOutput": [
+      "rest/live-redacted/normalized/device.lifecycle.json",
+      "rest/live-redacted/normalized/probe-summary.json"
+    ],
+    "captureManifest": "rest/live-redacted/capture-manifest.json",
+    "phase4SourceContract": [
+      "worker/screen.start.redacted.json",
+      "worker/control-messages.redacted.json",
+      "worker/redroid-control-v1.messages.redacted.json"
+    ],
+    "phase5SourceContract": [
+      "rest/devices/delete-stale.contract.redacted.json",
+      "worker/phase5-extended.messages.redacted.json"
+    ]
+  },
+  "notes": "Synthetic structure, live redacted wire captures, normalized live evidence, and frozen upstream source digests are deliberately separate. Unredacted raw captures remain root-only on the authorized target."
+}

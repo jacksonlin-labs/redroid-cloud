@@ -1,0 +1,19 @@
+# OCR backend for the vision worker (apps/ocr-backend, RapidOCR on ONNX
+# Runtime, CPU). Loopback only; the vision worker reaches it through
+# OCR_BACKEND_URL in /etc/redroid-cloud/vision-worker.env.
+[Unit]
+Description=Redroid Cloud OCR backend
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/redroid-cloud/ocr-backend.env
+ExecStart=/usr/bin/docker run --rm --name redroid-cloud-ocr-backend --network host -e OCR_BACKEND_HOST=127.0.0.1 -e OCR_BACKEND_PORT=8091 ${OCR_BACKEND_IMAGE}
+ExecStop=/usr/bin/docker stop --time 20 redroid-cloud-ocr-backend
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

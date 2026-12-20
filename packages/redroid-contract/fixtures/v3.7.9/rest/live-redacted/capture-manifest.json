@@ -1,0 +1,51 @@
+{
+  "cleanupVerifiedAt": "2026-08-09T07:55:59Z",
+  "stfVersion": "3.7.9",
+  "stfImageDigest": "sha256:054e6034faab45a9b522120ef3cdd5370447c80e811a83c1762a4dc780c603d7",
+  "swaggerSha256": "dd9d72a5162861dbc0375e46bd51698d1444f6697ca879b3fcf158b01258f3a3",
+  "authorization": "explicit-current-session",
+  "environment": "authorized-live-target-redacted",
+  "rawRetention": "root-only-on-target",
+  "remoteControl": "not-probed",
+  "redactedFields": [
+    "authorization",
+    "accessToken",
+    "cookie",
+    "identityEmail",
+    "identityName",
+    "groupId",
+    "groupName",
+    "ownerEmail",
+    "ownerName",
+    "providerChannel",
+    "remoteEndpoint"
+  ],
+  "rawCaptures": [
+    {
+      "fixture": "raw/acquire.conflict.response.json",
+      "source": "POST /api/v1/users/{email}/devices/{serial}",
+      "httpStatus": 403,
+      "unredactedRawSha256": "c234f8d5de50b7db09319070bab029371eccff7c552977fc27c96c12392ff3ed"
+    },
+    {
+      "fixture": "raw/group-device.conflict.response.json",
+      "source": "PUT /api/v1/groups/{id}/devices",
+      "httpStatus": 409,
+      "unredactedRawSha256": "6799ddfc8b4002b9523b4d415b7585c7ea7a3b1489523bb86f8f7c9797b841d4"
+    }
+  ],
+  "normalizedOutputs": [
+    {
+      "fixture": "normalized/device.lifecycle.json",
+      "sourceRawSha256": [
+        "ec2738426fee234346eb772dba8a30ccd2d6ca43b1cdf87eb32c1a454f0471ae",
+        "51000a85d892e406b25242afe1f6f8f14cfaec4dcae9202cf662b359cf9f4b87",
+        "22188dd4801bbf7bbb8dd446b3ed4250338b22a62a3d6074145a95fbeee3fe77"
+      ]
+    },
+    {
+      "fixture": "normalized/probe-summary.json",
+      "normalizedSha256": "1be9a67883c78c63ae784f7a99c45b29bb0f7e688ac533df2555a52922455816"
+    }
+  ]
+}

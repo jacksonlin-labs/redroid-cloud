@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand mark glyph (lib/core/theme/brand_mark.dart): a cloud holding a
+     phone, drawn on the 24-unit grid and scaled into the 72 dp safe zone
+     of the 108 dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2.4"
+        android:scaleY="2.4"
+        android:translateX="25.2"
+        android:translateY="25.2">
+        <path
+            android:pathData="M7.5,18.5a4.5,4.5 0,0 1,-0.6 -8.96A6,6 0,0 1,18.4 9a4,4 0,0 1,-0.9 7.9"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.9"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M11.2,12h2.6a1.2,1.2 0,0 1,1.2 1.2v6.6a1.2,1.2 0,0 1,-1.2 1.2h-2.6a1.2,1.2 0,0 1,-1.2 -1.2v-6.6a1.2,1.2 0,0 1,1.2 -1.2z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.9"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

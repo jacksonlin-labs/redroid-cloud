@@ -1,0 +1,2 @@
+[server] INFO: Device: [redroid] redroid redroid13_x86_64 (Android 13)
+[server] INFO: Device clipboard set

@@ -1,0 +1,166 @@
+{
+  "annotations": { "list": [] },
+  "editable": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Gateway probe",
+      "type": "stat",
+      "targets": [
+        { "expr": "probe_success{job=\"redroid-gateway\"}", "refId": "A" }
+      ],
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 }
+    },
+    {
+      "id": 2,
+      "title": "TLS days remaining",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "(probe_ssl_earliest_cert_expiry{job=\"redroid-gateway\"}-time())/86400",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 }
+    },
+    {
+      "id": 3,
+      "title": "Active / orphaned control sessions",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "redroid_cloud_control_sessions",
+          "legendFormat": "{{state}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    },
+    {
+      "id": 4,
+      "title": "HTTP request rate by status",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(redroid_cloud_http_requests_total[5m]))",
+          "legendFormat": "{{status}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+    },
+    {
+      "id": 5,
+      "title": "Platform operations",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "redroid_cloud_operations",
+          "legendFormat": "{{state}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 }
+    },
+    {
+      "id": 6,
+      "title": "Controller reconcile",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "redroid_controller_reconcile_available",
+          "legendFormat": "available",
+          "refId": "A"
+        },
+        {
+          "expr": "time()-redroid_controller_reconcile_last_success_timestamp_seconds",
+          "legendFormat": "age seconds",
+          "refId": "B"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 }
+    },
+    {
+      "id": 7,
+      "title": "Audit outbox",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "redroid_cloud_audit_outbox",
+          "legendFormat": "{{state}}",
+          "refId": "A"
+        },
+        {
+          "expr": "redroid_cloud_audit_outbox_oldest_pending_seconds",
+          "legendFormat": "oldest pending seconds",
+          "refId": "B"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 }
+    },
+    {
+      "id": 8,
+      "title": "Platform RSS",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "redroid_cloud_process_resident_memory_bytes",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 }
+    },
+    {
+      "id": 9,
+      "title": "Host disk / inode free ratio",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "node_filesystem_avail_bytes{mountpoint=~\"/|/var/lib/redroid.*\"}/node_filesystem_size_bytes{mountpoint=~\"/|/var/lib/redroid.*\"}",
+          "legendFormat": "disk {{mountpoint}}",
+          "refId": "A"
+        },
+        {
+          "expr": "node_filesystem_files_free{mountpoint=~\"/|/var/lib/redroid.*\"}/node_filesystem_files{mountpoint=~\"/|/var/lib/redroid.*\"}",
+          "legendFormat": "inode {{mountpoint}}",
+          "refId": "B"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 }
+    },
+    {
+      "id": 10,
+      "title": "Component health",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "redroid_cloud_component_up",
+          "legendFormat": "{{component}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 32 }
+    },
+    {
+      "id": 11,
+      "title": "Active alerts",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(ALERTS{alertstate=\"firing\"}) or vector(0)",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 32 }
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["redroid", "redroid-cloud"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "timezone": "Asia/Singapore",
+  "title": "Redroid Cloud Phase 6 Cutover",
+  "uid": "redroid-cloud-observability-cutover",
+  "version": 1
+}

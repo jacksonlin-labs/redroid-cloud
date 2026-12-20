@@ -1,0 +1,24 @@
+[Unit]
+Description=Redroid Controller observation-only service
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=redroid-cloud-controller
+Group=redroid-cloud-controller
+SupplementaryGroups=docker
+UMask=0027
+EnvironmentFile=/etc/redroid-cloud/controller.env
+ExecStart=/usr/local/bin/redroid-cloud-controller
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/redroid-cloud/controller
+
+[Install]
+WantedBy=multi-user.target

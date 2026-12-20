@@ -1,0 +1,32 @@
+[
+  {
+    "name": "key-press-back",
+    "direction": "c2s",
+    "hex": "03000102000400000000",
+    "decoded": {
+      "type": "KEY",
+      "seq": 1,
+      "action": "press",
+      "keycode": 4,
+      "metaState": 0
+    }
+  },
+  {
+    "name": "key-down-seq-max",
+    "direction": "c2s",
+    "hex": "03ffff000000ffffffff",
+    "decoded": {
+      "type": "KEY",
+      "seq": 65535,
+      "action": "down",
+      "keycode": 0,
+      "metaState": 4294967295
+    }
+  },
+  {
+    "name": "key-truncated",
+    "direction": "c2s",
+    "hex": "030001000004",
+    "invalid": true
+  }
+]

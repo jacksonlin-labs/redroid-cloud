@@ -1,0 +1,13 @@
+{
+  "devices": [
+    {
+      "serial": "127.0.0.1:56000",
+      "present": true,
+      "ready": true,
+      "using": false,
+      "ownerRef": null,
+      "observedAt": "2026-08-09T00:00:00Z",
+      "freshness": "fresh"
+    }
+  ]
+}

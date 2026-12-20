@@ -1,0 +1,37 @@
+# The dedicated adb server on 5038: the device data plane (ADR-021; 03 §10,
+# 01 §5.14). The bridge reaches every device through it and the Controller
+# attaches published instances to it. `-L tcp:5038` keeps it on loopback, and
+# ADB_LOCAL_TRANSPORT_MAX_PORT=0 stops it from also listing instance ports as
+# emulator-* devices. It runs no `ExecStartPost=adb connect ...` lines:
+# reconnecting published instances after this server restarts is the
+# Controller's attach reconciler (REDROID_CONTROLLER_ATTACH_INTERVAL, 15 s).
+# Installed by hand like every other unit (docs/platform/lan-test-deployment.md
+# §3.6.5). Until SR-T38 this server ran as redroid-stf-adb.service; that unit
+# was removed from the host by SR-T41.
+#
+# The account below owns the server's key ($HOME/.android/adbkey), which every
+# instance's /etc/redroid-cloud/instance-adb-keys entry has to match. A host
+# that runs it as another account keeps that in a drop-in
+# (redroid-cloud-adb.service.d/10-host.conf, written by
+# scripts/install/host-dropins.sh) so reinstalling this file never changes the
+# key and leaves every instance `unauthorized`.
+[Unit]
+Description=Redroid Cloud dedicated ADB server (5038)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=redroid-cloud-adb
+Group=redroid-cloud-adb
+Environment=HOME=/var/lib/redroid-cloud/adb
+Environment=ADB_LOCAL_TRANSPORT_MAX_PORT=0
+Environment=ADB_MDNS_AUTO_CONNECT=
+ExecStart=/usr/bin/adb -L tcp:5038 server nodaemon
+ExecStop=-/usr/bin/adb -P 5038 kill-server
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

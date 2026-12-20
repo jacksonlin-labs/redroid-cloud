@@ -1,0 +1,40 @@
+# Remote Docker engine baseline. Named volume only — no bind-mount of a laptop
+# checkout. Port is published on the engine host, not the developer machine.
+#
+#   docker compose -f deployment/platform/vision-worker.compose.yaml up -d --wait --build
+#   curl -fsS "http://${ENGINE_HOST}:${VISION_WORKER_PORT:-8090}/health"
+
+services:
+  vision-worker:
+    build:
+      context: ../../apps/vision-worker
+    image: ${VISION_WORKER_IMAGE:-redroid/vision-worker:local}
+    container_name: redroid-cloud-vision-worker
+    restart: unless-stopped
+    environment:
+      VISION_WORKER_HOST: 0.0.0.0
+      VISION_WORKER_PORT: "8090"
+      VISION_CONTENT_DIR: /var/lib/redroid-cloud/vision
+    ports:
+      - "${VISION_WORKER_BIND:-0.0.0.0}:${VISION_WORKER_PORT:-8090}:8090"
+    volumes:
+      - vision-content:/var/lib/redroid-cloud/vision
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+volumes:
+  vision-content:
+    name: redroid-cloud-vision-content

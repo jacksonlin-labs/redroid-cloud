@@ -1,0 +1,60 @@
+name: 问题反馈 / Bug report
+description: 平台、Web 控制台、手机 App 或部署中遇到的问题。Something in the platform, console, app or deployment does not work.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        安全问题请不要在这里提交，见 SECURITY.md。请不要粘贴密码、令牌、授权文件或证书私钥。
+        For security issues see SECURITY.md. Do not paste passwords, tokens, license files or private keys.
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Version
+      description: 平台发布号（后台「关于」或 /opt/redroid-cloud/current），App 版本（App「我的 → 关于」）
+      placeholder: "redroid-cloud-1.3.0, App 2.0.9 (212)"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及部分 / Area
+      options:
+        - 安装部署 / Installation
+        - Web 控制台 / Web console
+        - 远程工作台 / Remote workspace
+        - 手机 App（Android）
+        - 手机 App（iOS）
+        - 自动化与 AI Agent / Automation and agent
+        - 远程 ADB / API / CLI / MCP
+        - 云手机镜像 / Images
+        - 其他 / Other
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: 服务器环境 / Host
+      placeholder: "Ubuntu 24.04, 8 核 16 GB, Android 14 镜像, 无 GPU"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际 / Expected and actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / Logs
+      description: 例如 `journalctl -u redroid-cloud-api -n 200`，或 INSTALL.md 对应步骤「检查」命令的输出
+      render: text

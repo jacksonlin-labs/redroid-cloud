@@ -1,0 +1,46 @@
+[Unit]
+Description=Redroid Cloud Platform API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=redroid-cloud-api
+Group=redroid-cloud-api
+UMask=0077
+WorkingDirectory=/opt/redroid-cloud/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/redroid-cloud/api.env
+Environment=REDROID_CLOUD_IN_PROCESS_CLEANUP_ENABLED=false
+ExecStart=/opt/redroid-cloud/runtime/node/bin/node /opt/redroid-cloud/current/apps/platform-api/dist/server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHostname=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/redroid-cloud/automation-artifacts /var/lib/redroid-cloud/mobile-diagnostics
+ProtectProc=invisible
+ProcSubset=pid
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+LockPersonality=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{
+  "success": false,
+  "description": "Conflicts Information",
+  "conflicts": [
+    {
+      "devices": ["127.0.0.1:56000"],
+      "date": {
+        "start": "2026-08-10T02:00:00.000Z",
+        "stop": "2026-08-10T03:00:00.000Z"
+      },
+      "group": "<redacted>",
+      "owner": {
+        "email": "<redacted>",
+        "name": "<redacted>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+on init
+    setprop ro.setupwizard.mode DISABLED
+    setprop ro.config.gms_present 1
+
+# Once GmsCore actually starts, Play Protect verifies every adb install and
+# blocks STFService ("built for an older version of Android"), so STF
+# publication never converges. Instances are provisioned over adb by design;
+# this is the "verify apps over USB" developer toggle. Measured on 144,
+# 2026-09-17 - 13章 8.2.
+on property:sys.boot_completed=1
+    exec_background -- /system/bin/settings put global verifier_verify_adb_installs 0

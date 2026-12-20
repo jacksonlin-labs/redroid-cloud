@@ -1,0 +1,53 @@
+[Unit]
+Description=Redroid Cloud Bridge
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=redroid-cloud-bridge
+Group=redroid-cloud-bridge
+UMask=0077
+WorkingDirectory=/opt/redroid-cloud/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/redroid-cloud/bridge.env
+ExecStart=/opt/redroid-cloud/runtime/node/bin/node /opt/redroid-cloud/current/apps/redroid-bridge/dist/main.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHostname=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+# Only transfers: the secrets/ directory held the STF shadow identities' keys
+# (SR-T37) and purge-stf.sh removes it. ReadWritePaths= naming a missing path
+# fails the unit at its next start, so this unit goes in before the purge.
+ReadWritePaths=/var/lib/redroid-cloud/bridge/transfers
+ProtectProc=invisible
+ProcSubset=pid
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+LockPersonality=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+# SR-T25: the remote-ADB relay endpoints (REDROID_BRIDGE_REMOTE_ADB_PORTS) take
+# `adb connect` from users on the LAN. The client networks are host-specific, so
+# they live in redroid-cloud-bridge.service.d/10-host.conf
+# (IPAddressAllow=<cidr>..., written by scripts/install/host-dropins.sh).
+# Without it systemd drops their SYNs silently while loopback still works.
+
+[Install]
+WantedBy=multi-user.target

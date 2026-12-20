@@ -1,0 +1,628 @@
+{
+  "appTitle": "云手机",
+  "@appTitle": {
+    "description": "Application display name"
+  },
+  "loginPlatformAddress": "平台地址",
+  "loginRestoreDefault": "恢复默认",
+  "loginUsername": "账号",
+  "loginPassword": "密码",
+  "loginSubmit": "登录",
+  "loginShowPassword": "显示密码",
+  "loginHidePassword": "隐藏密码",
+  "loginAddressInvalid": "平台地址必须是 https",
+  "devicesTitle": "设备",
+  "devicesSearch": "搜索设备",
+  "logoutNotRevoked": "已在本机退出。平台上的这次登录未能注销，可在网页控制台「登录设备」中移除。",
+  "devicesLogout": "退出登录",
+  "devicesEmptyTitle": "还没有分配给你的云手机",
+  "devicesEmptyBody": "请联系管理员分配设备",
+  "devicesRetry": "重试",
+  "devicesLoading": "正在加载云手机",
+  "devicesRestoring": "正在恢复登录",
+  "deviceIdle": "空闲",
+  "deviceAndroidIdle": "Android {release} · 空闲",
+  "@deviceAndroidIdle": {
+    "placeholders": {
+      "release": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceOccupied": "被 {user} 使用中",
+  "@deviceOccupied": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceOccupiedUnknown": "被其他用户使用中",
+  "deviceStopped": "未运行",
+  "deviceSelfElsewhere": "你正在其他终端使用",
+  "deviceReleaseElsewhere": "这台设备正被你在其他终端使用。释放后在本机连接？",
+  "deviceReleaseElsewhereAck": "取消",
+  "deviceReleaseAndConnect": "释放并连接",
+  "deviceSelfHere": "你正在使用",
+  "connectAcquire": "取得控制",
+  "connectNegotiate": "建立连接",
+  "connectWait": "等待画面",
+  "connectRetry": "重试",
+  "connectBack": "返回列表",
+  "connectReconnecting": "网络不稳定，正在重连（{attempt}/3）",
+  "@connectReconnecting": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "connectHeld": "已断开，控制仍保留",
+  "connectContinue": "继续",
+  "streamFirstFrame": "首帧 {milliseconds} ms",
+  "@streamFirstFrame": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "qualitySmooth": "流畅",
+  "qualityStandard": "标清",
+  "qualityHigh": "高清",
+  "qualityAuto": "自动 · {profile}",
+  "@qualityAuto": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "qualityAutomatic": "自动",
+  "switchDevice": "切换设备",
+  "switchConfirm": "释放 {current} 并连接 {target}？",
+  "@switchConfirm": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "switchEmpty": "没有可切换的设备",
+  "toolScreenshot": "截图",
+  "toolClipboard": "剪贴板",
+  "toolLink": "打开链接",
+  "toolLinkHint": "https://",
+  "toolReboot": "重启",
+  "toolRebootBody": "重启这台云手机？",
+  "toolRebootConfirm": "重启",
+  "toolChannelClosed": "工具通道已断开，点击重试",
+  "toolPasteLocal": "把本机剪贴板粘贴到云手机",
+  "toolClipboardEmpty": "还没有云端复制",
+  "toolCopy": "复制",
+  "toolUploadPercent": "上传 {percent}%",
+  "@toolUploadPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "toolSavedTo": "已保存到 {path}",
+  "@toolSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "toolInstall": "安装",
+  "toolUpload": "上传",
+  "toolApps": "应用",
+  "toolLaunch": "启动",
+  "toolStop": "停止",
+  "toolUninstall": "卸载",
+  "toolUninstallBody": "卸载 {name}？",
+  "@toolUninstallBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toolClearData": "清除数据",
+  "toolClearTitle": "清除 {name} 的数据？",
+  "toolClearConsequence": "应用会回到刚安装时的状态，账号、设置和缓存都会删除，不可撤销",
+  "toolUninstallConsequence": "应用和它的数据会从云手机上移除",
+  "toolLaunched": "已启动 {name}",
+  "toolStopped": "已停止 {name}",
+  "toolCleared": "已清除 {name} 的数据",
+  "toolUninstalled": "已卸载 {name}",
+  "toolAppCount": "{count} 个应用",
+  "toolAppSearch": "搜索应用",
+  "toolAppsEmpty": "云手机上还没有安装应用",
+  "moreSound": "声音",
+  "moreVolumeUp": "音量加",
+  "moreVolumeDown": "音量减",
+  "morePower": "电源键",
+  "morePaste": "粘贴到云手机",
+  "moreDebug": "调试面板",
+  "moreDisconnect": "断开",
+  "moreRelease": "释放设备",
+  "moreReleaseBody": "释放后这台云手机可以给其他人使用",
+  "moreReleaseConfirm": "释放",
+  "moreCancel": "取消",
+  "controlRevoked": "控制已被收回：{reason}",
+  "@controlRevoked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "debugFirstFrameFromTap": "首帧(点击起) {milliseconds} ms",
+  "@debugFirstFrameFromTap": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "debugRtt": "RTT {p50}/{p95}",
+  "@debugRtt": {
+    "placeholders": {
+      "p50": {
+        "type": "int"
+      },
+      "p95": {
+        "type": "int"
+      }
+    }
+  },
+  "debugVideo": "视频 {width}×{height} {fps}fps {kbps}kbps（目标 {target}kbps）",
+  "@debugVideo": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "fps": {
+        "type": "int"
+      },
+      "kbps": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "debugLoss": "丢包 {count}",
+  "@debugLoss": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "debugJitter": "jitter {milliseconds}ms",
+  "@debugJitter": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "debugDecoder": "解码器 {name}",
+  "@debugDecoder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "debugEpoch": "epoch {epoch}",
+  "@debugEpoch": {
+    "placeholders": {
+      "epoch": {
+        "type": "int"
+      }
+    }
+  },
+  "debugCopy": "复制",
+  "statusDelay": "{milliseconds}ms",
+  "@statusDelay": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "qualitySwitching": "正在切换画质",
+  "navKeyboard": "键盘",
+  "navBack": "返回",
+  "navHome": "主页",
+  "navRecents": "多任务",
+  "navMore": "工具",
+  "apiInvalidCredentials": "账号或密码错误",
+  "apiPasswordChangeRequired": "需要先在网页控制台修改密码",
+  "apiNotPermitted": "你的账号没有远程控制权限",
+  "apiDeviceOccupied": "设备正被 {user} 使用",
+  "@apiDeviceOccupied": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "apiDeviceOccupiedUnknown": "设备正被其他用户使用",
+  "apiJobActive": "设备正在执行自动化任务，请稍后再试",
+  "apiCapabilityUnsupported": "这台设备暂不支持手机端控制",
+  "apiCapacityExhausted": "当前连接数已满，请稍后再试",
+  "apiStreamTimeout": "画面启动超时，请重试",
+  "apiDeviceUnavailable": "设备未运行或已离线",
+  "apiReleased": "控制已释放",
+  "apiHoldExpired": "断开超过 90 秒，控制已自动释放",
+  "apiReconnectExhausted": "网络不稳定，重连失败，请重新连接",
+  "apiScrcpyExited": "云手机画面服务已停止，请重新连接",
+  "apiBackpressure": "网络拥塞，连接已断开，请重新连接",
+  "apiGatewayShutdown": "服务正在更新，请稍后重新连接",
+  "apiRevoked": "控制已被管理员收回",
+  "apiUnknown": "出错了（{code}），请重试",
+  "@apiUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "apiTlsUntrusted": "平台证书不受信任，请使用内测包重新安装",
+  "apiUnreachable": "连不上平台，请确认手机和平台在同一网络",
+  "tabDevices": "设备",
+  "tabTasks": "任务",
+  "tabInbox": "消息",
+  "tabMe": "我的",
+  "tasksEmptyBody": "脚本和 Agent 任务会显示在这里",
+  "taskActive": "进行中",
+  "taskEnded": "已结束",
+  "taskQueued": "排队",
+  "taskRunning": "运行中",
+  "taskPartial": "部分失败",
+  "taskSucceeded": "成功",
+  "taskFailed": "失败",
+  "taskCancelled": "已取消",
+  "taskRunCount": "运行（{count} 台）",
+  "@taskRunCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskTakeover": "接管",
+  "taskNeedsTakeover": "需要接管",
+  "inboxEmptyBody": "作业结果和公告会显示在这里",
+  "inboxEmpty": "暂无消息",
+  "inboxJobFinished": "作业已完成",
+  "inboxAgentTakeover": "需要接管",
+  "inboxAgentFinished": "Agent 任务已完成",
+  "inboxLicenseExpiring": "授权即将到期",
+  "inboxLicenseGrace": "授权已进入宽限期",
+  "inboxLicenseExpired": "授权已过期",
+  "meEmptyBody": "账号、安全和关于会显示在这里",
+  "reloginForFeatures": "重新登录以启用新功能",
+  "placeholderTitle": "即将推出",
+  "trustFingerprintMismatch": "证书指纹不一致，已停止连接。请确认二维码来自你的平台",
+  "welcomeBody": "在手机上使用公司的云手机",
+  "scanPair": "扫码接入",
+  "addServerManually": "手动添加服务器",
+  "consentLead": "我已阅读并同意",
+  "consentAnd": "和",
+  "termsTitle": "用户协议",
+  "privacyTitle": "隐私政策",
+  "scanHint": "扫描网页控制台上的接入二维码",
+  "cameraRequired": "需要相机权限来扫码",
+  "openSettings": "去设置",
+  "notPairQr": "不是接入二维码",
+  "qrUnsupported": "二维码版本不受支持，请升级 App",
+  "qrMalformed": "二维码不完整，请重新扫描",
+  "connectVerify": "校验证书",
+  "connectLogin": "登录",
+  "connectDone": "完成",
+  "rescan": "重新扫码",
+  "goBack": "返回",
+  "nextStep": "下一步",
+  "fingerprintTitle": "核对证书指纹",
+  "fingerprintBody": "请向管理员确认以下指纹与网页控制台「系统管理 → 移动端」中显示的一致",
+  "fingerprintMatch": "一致，继续",
+  "fingerprintReject": "不一致",
+  "setNewPassword": "设置新密码",
+  "newPassword": "新密码",
+  "confirmPassword": "确认密码",
+  "firstLoginPassword": "首次登录需要设置新密码",
+  "passwordTooShort": "新密码至少 8 位",
+  "passwordMismatch": "两次输入的密码不一致",
+  "passwordUnchanged": "新密码不能与当前密码相同",
+  "biometricTitle": "使用 Face ID 解锁 {product}？",
+  "@biometricTitle": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricEnable": "开启",
+  "biometricLater": "以后再说",
+  "biometricRequired": "管理员要求开启",
+  "apiPairingInvalid": "二维码已失效，请在网页上重新生成",
+  "apiTrustUnavailable": "平台未配置证书信息，请联系管理员",
+  "meAccount": "账号与安全",
+  "meChangePassword": "修改密码",
+  "meLoginDevices": "登录设备",
+  "meAppLock": "应用锁",
+  "meIdleLock": "闲置锁定",
+  "meIdleMinutes": "{minutes} 分钟",
+  "@meIdleMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "mePrefs": "偏好",
+  "meQuality": "默认画质",
+  "meNavMode": "导航模式",
+  "meNavBar": "底栏",
+  "meNavSide": "侧栏",
+  "meNavBall": "悬浮球",
+  "meNavImmersive": "沉浸",
+  "meHaptics": "震动反馈",
+  "meLanguage": "语言",
+  "meFollowSystem": "跟随系统",
+  "languageNameZh": "中文",
+  "meAppearance": "外观",
+  "meAppearanceLight": "浅色",
+  "meAppearanceDark": "深色",
+  "meSupport": "支持",
+  "meDiagnostics": "上传诊断包",
+  "meDiagnosticsNote": "备注",
+  "meDiagnosticsSend": "上传",
+  "meDiagnosticsShare": "分享",
+  "meDiagnosticsSent": "诊断包已上传",
+  "meDiagnosticsTooBig": "诊断包超过 5 MB，请联系管理员",
+  "meContact": "联系支持",
+  "meContactBody": "请联系管理员",
+  "meAbout": "关于",
+  "meServers": "服务器",
+  "meAddServer": "添加服务器",
+  "meAdmin": "管理概览",
+  "adminInstances": "实例",
+  "adminMobile": "移动端设备",
+  "adminForceRelease": "强制释放",
+  "adminForceBody": "强制释放该会话？对方会立刻断开。",
+  "compatiblePlatform": "平台版本较旧，部分功能不可用",
+  "meThisDevice": "本机",
+  "meRevoke": "吊销",
+  "meNoDevices": "没有其他登录设备",
+  "meDeleteServer": "正在使用的服务器不能删除",
+  "mePlatformVersion": "平台版本",
+  "meLicense": "授权",
+  "meCheckUpdate": "检查更新",
+  "meUpToDate": "已是最新版本",
+  "meOpenSource": "开源许可",
+  "mePasswordChanged": "密码已更新",
+  "meCrashTitle": "上次异常退出",
+  "meCrashBody": "是否上传诊断包",
+  "meCrashUpload": "上传",
+  "meCrashSkip": "以后再说",
+  "lockUnlock": "解锁",
+  "lockReason": "解锁以继续使用云手机",
+  "screenCaptured": "录屏时隐藏画面",
+  "forceUpdateTitle": "需要更新到 {version} 才能继续使用",
+  "@forceUpdateTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "forceUpdateAction": "更新",
+  "forceUpdateTestFlight": "前往 TestFlight",
+  "updateChecksumFailed": "更新包校验失败，请重试",
+  "filterAll": "全部",
+  "filterIdle": "空闲",
+  "filterMine": "我的",
+  "filterElsewhere": "其他终端",
+  "filterBusy": "使用中",
+  "filterStopped": "未运行",
+  "filterOffline": "离线",
+  "filterEmpty": "没有符合条件的设备",
+  "filterClear": "清除筛选",
+  "groupAll": "全部分组",
+  "pinDevice": "收藏",
+  "unpinDevice": "取消收藏",
+  "renameDevice": "设置别名",
+  "saveAlias": "保存",
+  "detailConnect": "连接",
+  "detailResume": "继续使用",
+  "detailInUse": "{user} 使用中",
+  "@detailInUse": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "detailQuick": "快捷操作",
+  "detailInstall": "安装应用",
+  "detailUpload": "上传文件",
+  "detailApps": "应用管理",
+  "detailReboot": "重启",
+  "detailInfo": "信息",
+  "detailAndroid": "Android 版本",
+  "detailSpec": "规格",
+  "detailResolution": "分辨率",
+  "detailGroups": "分组",
+  "detailInstance": "实例 ID",
+  "detailUptime": "运行时长",
+  "detailSession": "会话",
+  "detailRelease": "释放",
+  "detailMissing": "—",
+  "connectCaption": "局域网 · 自动画质",
+  "coachNav": "底栏是云手机的导航键",
+  "coachTools": "更多工具在这里",
+  "coachStatus": "点屏幕顶部显示状态",
+  "coachSkip": "跳过",
+  "coachNext": "下一步",
+  "deviceCount": "{count} 台",
+  "viewCards": "卡片视图",
+  "viewGrid": "网格视图",
+  "sectionPinned": "收藏",
+  "sectionAllDevices": "全部设备",
+  "deviceDetails": "查看详情",
+  "deviceLastUsed": "上次使用 {when}",
+  "timeJustNow": "刚刚",
+  "timeMinutesAgo": "{minutes} 分钟前",
+  "timeYesterday": "昨天 {time}",
+  "timeMonthDay": "{month}月{day}日",
+  "filterGroup": "分组",
+  "reloginAction": "重新登录",
+  "reloginBody": "当前登录来自旧版本，工具、任务和管理功能未开启",
+  "deviceReleaseMine": "释放",
+  "loginTitle": "登录",
+  "loginSubtitle": "使用公司平台的账号",
+  "loginForgot": "忘记密码请联系管理员重置",
+  "loginOtherServer": "接入其他服务器",
+  "meTitle": "我的",
+  "meSwitchServer": "切换",
+  "meAdminSummary": "授权、容量与活跃会话",
+  "toolCopied": "已复制",
+  "apiBadResponse": "服务器返回的数据无法识别，请确认平台版本",
+  "biometricTitleAndroid": "使用指纹解锁 {product}？",
+  "coachDone": "知道了",
+  "coachStep": "{step}/{total}",
+  "moreDisconnectHint": "保留控制 90 秒",
+  "toolQuality": "画质",
+  "connectBackToList": "返回设备列表",
+  "toolInstalling": "安装中…",
+  "toolInstalled": "安装完成",
+  "toolFailed": "失败：{reason}",
+  "toolRebooting": "云手机正在重启，约 1 分钟后再连接",
+  "jobStarted": "已在 {count} 台设备上开始运行",
+  "inboxToday": "今天",
+  "inboxYesterday": "昨天",
+  "inboxEarlier": "更早",
+  "adminLicense": "授权",
+  "adminCapacity": "宿主容量",
+  "adminSessions": "活跃会话",
+  "adminNoSessions": "当前没有人在使用设备",
+  "adminCpu": "CPU",
+  "adminMemory": "内存",
+  "adminDisk": "磁盘",
+  "adminCores": "{used} / {total} 核",
+  "adminGb": "{used} / {total} GB",
+  "adminCount": "{used} / {total}",
+  "adminExpires": "{date} 到期",
+  "adminNoExpiry": "永久有效",
+  "adminEditionStandard": "标准版",
+  "adminEditionProfessional": "专业版",
+  "adminEditionEnterprise": "企业版",
+  "adminUnlicensed": "未导入授权",
+  "adminStateValid": "有效",
+  "adminStateExpiring": "即将到期",
+  "adminStateGrace": "宽限期",
+  "adminStateExpired": "已过期",
+  "adminStateInvalid": "授权无效",
+  "adminSessionYou": "你 · {duration}",
+  "adminSessionOther": "其他用户 · {duration}",
+  "adminMinutes": "{minutes} 分钟",
+  "adminHours": "{hours} 小时 {minutes} 分",
+  "adminReleased": "已释放",
+  "taskNew": "新建",
+  "taskNewScript": "运行脚本",
+  "taskNewAgent": "Agent 任务",
+  "taskEmptyActive": "没有进行中的任务",
+  "taskEmptyEnded": "还没有已结束的任务",
+  "taskDevices": "{count} 台设备",
+  "taskOkCount": "{count} 成功",
+  "taskFailedCount": "{count} 失败",
+  "taskCancelledCount": "{count} 已取消",
+  "taskPendingCount": "{count} 等待中",
+  "taskRunningCount": "{count} 运行中",
+  "taskScriptJob": "脚本作业",
+  "taskBudgetExhausted": "预算耗尽",
+  "jobActionInstall": "安装应用",
+  "jobActionUninstall": "卸载应用",
+  "jobActionLaunch": "启动应用",
+  "jobActionStop": "停止应用",
+  "jobActionFilePush": "推送文件",
+  "jobActionSettings": "修改设置",
+  "jobActionScreenshot": "截图",
+  "jobActionReboot": "重启设备",
+  "jobDevices": "设备",
+  "jobCancel": "取消作业",
+  "jobCancelTitle": "取消这个作业？",
+  "jobCancelBody": "还没开始的设备不再运行，正在运行的会在当前步骤结束后停止",
+  "jobCancelDone": "已取消作业",
+  "jobStartedAt": "开始于 {time}",
+  "jobNotStarted": "未开始",
+  "jobLoadFailed": "作业读取失败",
+  "durationSeconds": "{seconds} 秒",
+  "durationMinutes": "{minutes} 分 {seconds} 秒",
+  "taskErrDeviceBusy": "设备正被人使用",
+  "taskErrLeaseTimeout": "等待设备超时",
+  "taskErrForbidden": "没有权限",
+  "taskErrUnsupported": "设备不支持这个操作",
+  "taskErrTimeout": "执行超时",
+  "taskErrStepFailed": "有步骤失败",
+  "runStepScript": "选择脚本",
+  "runStepDevices": "选择设备",
+  "runSearchScripts": "搜索脚本",
+  "runNoScripts": "还没有已发布的脚本",
+  "runNoScriptsBody": "在网页控制台创建并发布脚本后会出现在这里",
+  "runNext": "下一步",
+  "runSelectAll": "全选",
+  "runClearAll": "全不选",
+  "runNoDevices": "没有空闲的设备",
+  "scriptVersion": "v{version}",
+  "agentGoalLabel": "想让它做什么？",
+  "agentGoalHint": "打开设置，把语言改成英文",
+  "agentPickDevice": "在哪台设备上",
+  "agentModel": "模型",
+  "agentStart": "开始",
+  "agentNoModels": "管理员还没有配置 Agent 模型，或平台版本过旧",
+  "agentStarted": "Agent 已开始",
+  "agentSteps": "步骤",
+  "agentNoSteps": "Agent 还没有开始操作",
+  "agentCancel": "停止任务",
+  "agentCancelTitle": "停止这个 Agent 任务？",
+  "agentCancelBody": "Agent 会在当前步骤结束后停止",
+  "agentCancelConfirm": "停止",
+  "agentTokens": "{count} tokens",
+  "agentLoadFailed": "Agent 任务读取失败",
+  "durationUnderSecond": "不到 1 秒",
+  "toolClearBody": "清除 {name} 的数据？此操作不可撤销",
+  "@toolClearBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "screenshotShare": "分享截图",
+  "updateNewVersion": "新版本 {version}",
+  "updateAvailableTitle": "发现新版本 {version}",
+  "updateLater": "以后再说",
+  "agentThinking": "思考",
+  "lockFailed": "没有通过验证，请再试一次",
+  "lockLockedOut": "尝试次数过多，请稍后再试或退出登录",
+  "lockNotSetUp": "这台手机没有设置锁屏密码或指纹，无法使用应用锁",
+  "lockUnavailable": "无法调起系统验证，可以先退出登录",
+  "meLanguageChinese": "中文",
+  "meLanguageEnglish": "English"
+}

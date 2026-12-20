@@ -1,0 +1,47 @@
+[Unit]
+Description=Redroid Cloud automation worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=redroid-cloud-api
+Group=redroid-cloud-api
+UMask=0077
+WorkingDirectory=/opt/redroid-cloud/current
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/redroid-cloud/api.env
+# Optional, worker only: egress proxy for the Agent's model provider
+# (automation-worker.env.example). Read after api.env so it never reaches the API.
+EnvironmentFile=-/etc/redroid-cloud/automation-worker.env
+ExecStart=/opt/redroid-cloud/runtime/node/bin/node /opt/redroid-cloud/current/apps/platform-api/dist/automation/worker.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=true
+PrivateTmp=true
+ProtectHostname=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+StateDirectory=redroid-cloud/automation-artifacts
+ReadWritePaths=/var/lib/redroid-cloud/automation-artifacts
+ProtectProc=invisible
+ProcSubset=pid
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

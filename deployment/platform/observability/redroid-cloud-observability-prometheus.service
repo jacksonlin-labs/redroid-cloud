@@ -1,0 +1,16 @@
+[Unit]
+Description=Redroid Phase 6 Prometheus
+After=docker.service redroid-cloud-observability-host-exporter.service redroid-cloud-observability-alertmanager.service
+Requires=docker.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/redroid-cloud/observability/images.env
+ExecStart=/usr/bin/docker run --rm --name redroid-cloud-observability-prometheus --network host -v /etc/redroid-cloud/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro -v /etc/redroid-cloud/observability/phase6-prometheus-rules.yml:/etc/prometheus/phase6-prometheus-rules.yml:ro -v /var/lib/redroid-cloud/observability/prometheus:/prometheus ${PROMETHEUS_IMAGE} --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=7d --web.listen-address=127.0.0.1:9090
+ExecStop=/usr/bin/docker stop --time 20 redroid-cloud-observability-prometheus
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

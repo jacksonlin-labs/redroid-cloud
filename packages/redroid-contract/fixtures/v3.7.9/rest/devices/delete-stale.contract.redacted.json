@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/devices/127.0.0.1%3A56099",
+    "query": {
+      "present": "false",
+      "booked": "false",
+      "annotated": "false",
+      "controlled": "false"
+    }
+  },
+  "response": {
+    "success": true
+  },
+  "source": "STF v3.7.9 swagger operationId deleteDevice",
+  "content": "redacted"
+}

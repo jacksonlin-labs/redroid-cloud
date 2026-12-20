@@ -1,0 +1,26 @@
+[
+  {
+    "name": "session-ended-released",
+    "direction": "s2c",
+    "hex": "8518434f4e54524f4c5f53455353494f4e5f52454c4541534544",
+    "decoded": {
+      "type": "SESSION_ENDED",
+      "reason": "CONTROL_SESSION_RELEASED"
+    }
+  },
+  {
+    "name": "session-ended-shutdown",
+    "direction": "s2c",
+    "hex": "8510474154455741595f53485554444f574e",
+    "decoded": {
+      "type": "SESSION_ENDED",
+      "reason": "GATEWAY_SHUTDOWN"
+    }
+  },
+  {
+    "name": "session-ended-unknown-invalid",
+    "direction": "s2c",
+    "hex": "85044e4f5045",
+    "invalid": true
+  }
+]

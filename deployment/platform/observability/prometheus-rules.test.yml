@@ -1,0 +1,65 @@
+rule_files:
+  - phase6-prometheus-rules.yml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'redroid_cloud_soak_unit_active{duration="24h"}'
+        values: "0x5"
+      - series: 'redroid_cloud_soak_summary_pass{duration="24h"}'
+        values: "0x5"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RedroidPhase6SoakCollectorStopped
+        exp_alerts:
+          - exp_labels:
+              alertname: RedroidPhase6SoakCollectorStopped
+              duration: 24h
+              phase: "6"
+              severity: P1
+            exp_annotations:
+              summary: Redroid Phase 6 24h soak collector stopped
+
+  - interval: 1m
+    input_series:
+      - series: 'redroid_cloud_soak_unit_active{duration="24h"}'
+        values: "0x5"
+      - series: 'redroid_cloud_soak_summary_pass{duration="24h"}'
+        values: "1x5"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RedroidPhase6SoakCollectorStopped
+        exp_alerts: []
+
+  - interval: 1m
+    input_series:
+      - series: 'redroid_cloud_soak_unit_active{duration="24h"}'
+        values: "1x5"
+      - series: 'redroid_cloud_soak_summary_pass{duration="24h"}'
+        values: "0x5"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RedroidPhase6SoakCollectorStopped
+        exp_alerts: []
+
+  # SR-T34: the component alert follows whatever the host exporter reports;
+  # stf and rethinkdb are no longer exported, adb still alerts.
+  - interval: 1m
+    input_series:
+      - series: 'redroid_cloud_component_up{component="adb"}'
+        values: "0x5"
+      - series: 'redroid_cloud_component_up{component="controller"}'
+        values: "1x5"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RedroidPhase6ComponentUnavailable
+        exp_alerts:
+          - exp_labels:
+              alertname: RedroidPhase6ComponentUnavailable
+              component: adb
+              phase: "6"
+              severity: P1
+            exp_annotations:
+              summary: "Redroid Phase 6 component unavailable: adb"

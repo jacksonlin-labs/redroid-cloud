@@ -1,0 +1,84 @@
+x-redroid-common: &redroid-common
+  privileged: true
+  restart: unless-stopped
+  cpus: 2.0
+  mem_limit: 3g
+  command:
+    - androidboot.use_memfd=1
+    - androidboot.redroid_width=720
+    - androidboot.redroid_height=1280
+    - androidboot.redroid_dpi=320
+    - androidboot.redroid_fps=15
+    - androidboot.redroid_gpu_mode=guest
+  healthcheck:
+    test:
+      - CMD
+      - /system/bin/sh
+      - -c
+      - test "$$(/system/bin/getprop sys.boot_completed)" = "1"
+    interval: 10s
+    timeout: 5s
+    retries: 30
+    start_period: 30s
+  logging:
+    driver: local
+    options:
+      max-size: "20m"
+      max-file: "5"
+  stop_grace_period: 30s
+
+services:
+  redroid-14:
+    <<: *redroid-common
+    image: ${REDROID_14_IMAGE}
+    container_name: redroid-14
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    command:
+      - androidboot.use_memfd=1
+      - androidboot.redroid_width=720
+      - androidboot.redroid_height=1280
+      - androidboot.redroid_dpi=320
+      - androidboot.redroid_fps=30
+      - androidboot.redroid_gpu_mode=host
+      - androidboot.redroid_gpu_node=/dev/dri/renderD128
+    volumes:
+      - /srv/redroid/redroid-14/data:/data
+    ports:
+      - "${BIND_IP}:5555:5555/tcp"
+
+  redroid-12:
+    <<: *redroid-common
+    image: ${REDROID_12_IMAGE}
+    container_name: redroid-12
+    volumes:
+      - /srv/redroid/redroid-12/data:/data
+    ports:
+      - "${BIND_IP}:5556:5555/tcp"
+
+  redroid-13:
+    <<: *redroid-common
+    image: ${REDROID_13_IMAGE}
+    container_name: redroid-13
+    volumes:
+      - /srv/redroid/redroid-13/data:/data
+    ports:
+      - "${BIND_IP}:5557:5555/tcp"
+
+  redroid-15:
+    <<: *redroid-common
+    image: ${REDROID_15_IMAGE}
+    container_name: redroid-15
+    volumes:
+      - /srv/redroid/redroid-15/data:/data
+    ports:
+      - "${BIND_IP}:5558:5555/tcp"
+
+  redroid-16:
+    <<: *redroid-common
+    image: ${REDROID_16_IMAGE}
+    container_name: redroid-16
+    volumes:
+      - /srv/redroid/redroid-16/data:/data
+    ports:
+      - "${BIND_IP}:5559:5555/tcp"

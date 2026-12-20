@@ -1,0 +1,28 @@
+[
+  {
+    "name": "ack-ok",
+    "direction": "s2c",
+    "hex": "83000100",
+    "decoded": {
+      "type": "ACK",
+      "seq": 1,
+      "status": 0
+    }
+  },
+  {
+    "name": "ack-seq-max",
+    "direction": "s2c",
+    "hex": "83ffff00",
+    "decoded": {
+      "type": "ACK",
+      "seq": 65535,
+      "status": 0
+    }
+  },
+  {
+    "name": "ack-truncated",
+    "direction": "s2c",
+    "hex": "830001",
+    "invalid": true
+  }
+]

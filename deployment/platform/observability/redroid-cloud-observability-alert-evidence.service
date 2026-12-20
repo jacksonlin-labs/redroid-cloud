@@ -1,0 +1,22 @@
+[Unit]
+Description=Redroid Phase 6 root-only alert evidence receiver
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Environment=RC_ALERT_EVIDENCE_HOST=127.0.0.1
+Environment=RC_ALERT_EVIDENCE_PORT=9201
+Environment=RC_ALERT_EVIDENCE_OUTPUT=/var/backups/redroid-cloud/observability-evidence/evidence/alert-events.jsonl
+ExecStart=/opt/redroid-cloud/runtime/node/bin/node /etc/redroid-cloud/observability/alert-evidence.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/redroid-cloud/observability-evidence/evidence
+
+[Install]
+WantedBy=multi-user.target

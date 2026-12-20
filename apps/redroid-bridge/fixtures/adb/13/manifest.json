@@ -1,0 +1,102 @@
+{
+  "serial": "127.0.0.1:<port>",
+  "version": "13",
+  "recordedAt": "2026-10-01T13:31:43.089Z",
+  "files": {
+    "host-devices-l.bin": {
+      "bytes": 296,
+      "description": "host:devices-l reply (OKAY + hex length + text); other instances included"
+    },
+    "host-features.bin": {
+      "bytes": 227,
+      "description": "host-serial:<s>:features reply"
+    },
+    "shell-v2-getprop-sdk.bin": {
+      "bytes": 18,
+      "description": "shell,v2,raw: stdout + exit 0 frames (after the service OKAY)"
+    },
+    "shell-v2-stderr-exit.bin": {
+      "bytes": 73,
+      "description": "shell,v2,raw: stderr + non-zero exit frames"
+    },
+    "shell-v2-wm-size.bin": {
+      "bytes": 40,
+      "description": "wm size"
+    },
+    "shell-v2-user-rotation.bin": {
+      "bytes": 17,
+      "description": "settings get system user_rotation"
+    },
+    "exec-getprop-sdk.bin": {
+      "bytes": 7,
+      "description": "exec: raw stdout (no frames)"
+    },
+    "logcat-B-dump.bin": {
+      "bytes": 24985,
+      "description": "logcat -B -d -t 200 (last three records: SRFIXTURE marker b2792727aba3, levels I, W, E); emails / non-loopback IPv4 masked in place"
+    },
+    "logcat-B-stream.bin": {
+      "bytes": 4,
+      "description": "logcat -B -T 1 streamed for 6 s (one SRFIXTURE D record \"stream b2792727aba3\" written 1.5 s in), ended by the recorder closing the socket; masked in place"
+    },
+    "sync-list-sdcard.bin": {
+      "bytes": 473,
+      "description": "LIST /sdcard/ (DENT... DONE)"
+    },
+    "sync-lis2-sdcard.bin": {
+      "bytes": 1425,
+      "description": "LIS2 /sdcard/ (DNT2... DONE)"
+    },
+    "sync-stat-sdcard.bin": {
+      "bytes": 16,
+      "description": "STAT /sdcard (v1 is lstat: /sdcard is a symlink)"
+    },
+    "sync-sta2-sdcard.bin": {
+      "bytes": 72,
+      "description": "STA2 /sdcard (stat, follows the symlink)"
+    },
+    "sync-lst2-sdcard.bin": {
+      "bytes": 72,
+      "description": "LST2 /sdcard (lstat)"
+    },
+    "sync-sta2-missing.bin": {
+      "bytes": 72,
+      "description": "STA2 of a missing path (error = ENOENT)"
+    },
+    "reverse-forward.bin": {
+      "bytes": 17,
+      "description": "reverse:forward:norebind reply after the service OKAY"
+    },
+    "reverse-forward-rebind-fail.bin": {
+      "bytes": 41,
+      "description": "same forward again: FAIL"
+    },
+    "reverse-list.bin": {
+      "bytes": 36,
+      "description": "reverse:list-forward reply"
+    },
+    "reverse-killforward.bin": {
+      "bytes": 8,
+      "description": "reverse:killforward reply"
+    },
+    "reverse-killforward-missing.bin": {
+      "bytes": 42,
+      "description": "killforward of a missing forward: FAIL"
+    },
+    "reverse-list-empty.bin": {
+      "bytes": 8,
+      "description": "reverse:list-forward after removal"
+    },
+    "dumpsys-account.txt": {
+      "description": "dumpsys account stdout, emails and non-loopback IPs redacted"
+    },
+    "scrcpy-control-device-messages.bin": {
+      "bytes": 84,
+      "description": "scrcpy 4.1 control socket, device → host, after the transport OKAYs (dummy byte first); clipboard text \"SRFIXTURE clipboard b2792727aba3\""
+    },
+    "scrcpy-server-log.txt": {
+      "description": "scrcpy-server stdout for the session above"
+    }
+  },
+  "logMarker": "b2792727aba3"
+}

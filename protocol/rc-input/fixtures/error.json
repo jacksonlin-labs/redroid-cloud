@@ -1,0 +1,28 @@
+[
+  {
+    "name": "error-unsupported",
+    "direction": "s2c",
+    "hex": "8400001c50524f544f434f4c5f4d4553534147455f554e535550504f52544544",
+    "decoded": {
+      "type": "ERROR",
+      "seq": 0,
+      "code": "PROTOCOL_MESSAGE_UNSUPPORTED"
+    }
+  },
+  {
+    "name": "error-invalid-arg",
+    "direction": "s2c",
+    "hex": "84ffff10494e56414c49445f415247554d454e54",
+    "decoded": {
+      "type": "ERROR",
+      "seq": 65535,
+      "code": "INVALID_ARGUMENT"
+    }
+  },
+  {
+    "name": "error-empty-code-invalid",
+    "direction": "s2c",
+    "hex": "84000100",
+    "invalid": true
+  }
+]

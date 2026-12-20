@@ -1,0 +1,28 @@
+Redroid Cloud
+Copyright 2026 The Redroid Cloud Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or builds on the following third-party work:
+
+scrcpy-server v4.1 (third_party/scrcpy/)
+  Copyright (C) 2018 Genymobile, Copyright (C) 2018-2026 Romain Vimont
+  Apache License, Version 2.0 (third_party/scrcpy/LICENSE). Unmodified binary.
+
+shadcn-admin v1.0.1 (portions of apps/web: UI primitives, sidebar, data table, theme)
+  Copyright (c) 2024 Sat Naing
+  MIT License: https://github.com/satnaing/shadcn-admin/blob/main/LICENSE
+
+reDroid (base images used by third_party/redroid/ and deployment/redroid/)
+  https://github.com/remote-android/redroid-doc, Apache License, Version 2.0.
+  Images are pulled at deployment time and are not redistributed here.
+
+Google Mobile Services / MindTheGapps
+  The optional GMS image build (third_party/redroid/Dockerfile.gms) downloads
+  the payload at build time; no Google software is distributed in this
+  repository. GMS components are proprietary to Google: make sure your use
+  complies with their terms.
+
+Other dependencies are declared in package.json, pnpm-lock.yaml, go.mod,
+services/stream-gateway/go.mod, mobile/pubspec.yaml and sdk/python, under
+their own licenses.

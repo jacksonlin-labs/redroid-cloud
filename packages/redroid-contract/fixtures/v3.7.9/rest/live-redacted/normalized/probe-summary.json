@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "stfVersion": "3.7.9",
+  "captureMode": "live-redacted-normalized",
+  "identity": {
+    "create": true,
+    "get": true,
+    "tokenCrud": true,
+    "delete": true
+  },
+  "device": {
+    "serial": "127.0.0.1:56000",
+    "present": true,
+    "ready": true,
+    "acquire": true,
+    "secondOwnerConflictHttp": 403,
+    "remoteConnect": "not-probed",
+    "release": true,
+    "temporaryBookableOrigin": true,
+    "originalOriginRestored": true,
+    "finalUsing": false
+  },
+  "group": {
+    "originCreate": true,
+    "create": true,
+    "member": true,
+    "device": true,
+    "ready": true,
+    "conflictHttp": 409,
+    "conflictStructured": true,
+    "delete": true
+  },
+  "cleanup": {
+    "identity": true,
+    "groups": true,
+    "originGroup": true,
+    "token": true,
+    "deviceReleased": true,
+    "originalOriginRestored": true
+  }
+}

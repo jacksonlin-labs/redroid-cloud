@@ -1,0 +1,37 @@
+{
+  "observations": [
+    {
+      "success": true,
+      "device": {
+        "serial": "127.0.0.1:56000",
+        "present": true,
+        "ready": true,
+        "using": false,
+        "owner": null,
+        "status": 3
+      }
+    },
+    {
+      "success": true,
+      "device": {
+        "serial": "127.0.0.1:56000",
+        "present": true,
+        "ready": true,
+        "using": true,
+        "owner": "<redacted>",
+        "status": 3
+      }
+    },
+    {
+      "success": true,
+      "device": {
+        "serial": "127.0.0.1:56000",
+        "present": true,
+        "ready": true,
+        "using": false,
+        "owner": null,
+        "status": 3
+      }
+    }
+  ]
+}

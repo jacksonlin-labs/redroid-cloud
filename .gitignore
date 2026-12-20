@@ -1,0 +1,28 @@
+/bin/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.db
+*.db-shm
+*.db-wal
+web/node_modules/
+web/coverage/
+web/playwright-report/
+web/test-results/
+apps/web/playwright-report/
+apps/web/test-results/
+.node-version.local
+node_modules/
+apps/*/dist/
+packages/*/dist/
+.playwright-mcp/
+.DS_Store
+apps/web/.vite/
+mobile/assets/tls/*.pem
+
+# Host input for scripts/install/first-install.sh (copy of install.env.example)
+scripts/install/install.env
+
+# Release staging (maint/build-public-apk.sh)
+/output/

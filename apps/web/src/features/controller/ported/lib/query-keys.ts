@@ -1,0 +1,26 @@
+export const queryKeys = {
+  session: ["session"] as const,
+  dashboard: ["dashboard"] as const,
+  instances: ["instances"] as const,
+  instanceRoot: ["instance"] as const,
+  instance: (id: string) => ["instance", id] as const,
+  operationsRoot: ["operations"] as const,
+  operationsDashboard: ["operations", "dashboard"] as const,
+  operationsForInstance: (id: string) => ["operations", id] as const,
+  operations: (
+    status: string,
+    type: string,
+    instanceId: string,
+    offset: number,
+  ) => ["operations", status, type, instanceId, offset] as const,
+  operation: (id: string) => ["operation", id] as const,
+  catalog: ["catalog"] as const,
+  imageCandidates: ["image-candidates"] as const,
+  redroidImages: ["redroid-images"] as const,
+  imageBuilds: ["image-builds"] as const,
+  gmsPayloads: (base: string, version: string) =>
+    ["gms-payloads", base, version] as const,
+  quarantines: (status: string) => ["quarantines", status] as const,
+  quarantinesRoot: ["quarantines"] as const,
+  audit: ["audit"] as const,
+};

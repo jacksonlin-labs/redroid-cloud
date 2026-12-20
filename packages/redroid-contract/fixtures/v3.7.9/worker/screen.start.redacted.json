@@ -1,0 +1,19 @@
+{
+  "control": "start",
+  "banner": {
+    "version": 1,
+    "length": 24,
+    "pid": 1234,
+    "realWidth": 1080,
+    "realHeight": 1920,
+    "virtualWidth": 720,
+    "virtualHeight": 1280,
+    "orientation": 0,
+    "quirks": { "alwaysUpright": false }
+  },
+  "binaryFrame": {
+    "contentType": "image/jpeg",
+    "committedContent": false,
+    "evidence": "STF v3.7.9 lib/units/device/plugins/screen/stream.js"
+  }
+}

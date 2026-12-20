@@ -1,0 +1,2453 @@
+openapi: 3.1.0
+info:
+  title: Redroid Controller API
+  version: 0.4.0
+  description: |
+    Single-host reDroid lifecycle API. Mutation and catalog routes are enabled
+    only when the service passes its explicit mutation startup gate. Health,
+    sanitized inventory, and Prometheus metrics remain available in
+    observation-only mode.
+servers:
+  - url: http://127.0.0.1:8088
+tags:
+  - name: health
+  - name: observation
+  - name: lifecycle
+  - name: catalog
+  - name: dashboard
+paths:
+  /health/live:
+    get:
+      tags: [health]
+      operationId: getLiveness
+      responses:
+        "200":
+          description: Process is alive.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /health/ready:
+    get:
+      tags: [health]
+      operationId: getReadiness
+      responses:
+        "200":
+          description: SQLite and the latest Docker reconcile are available.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/inventory:
+    get:
+      tags: [observation]
+      operationId: getInventory
+      responses:
+        "200":
+          description: Sanitized Docker inventory and reconcile findings.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inventory"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /metrics:
+    get:
+      tags: [observation]
+      operationId: getMetrics
+      responses:
+        "200":
+          description: Prometheus text exposition.
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/v1/instances:
+    get:
+      tags: [lifecycle]
+      operationId: listInstances
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: All managed instances.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [instances]
+                properties:
+                  instances:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Instance"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [lifecycle]
+      operationId: createInstance
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInstance"
+      responses:
+        "202":
+          description: Reservation, create operation, and lease were accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProvisionResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/instances/{instanceId}:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+    get:
+      tags: [lifecycle]
+      operationId: getInstance
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current desired, observed, publication, allocation, and lease state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Instance"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [lifecycle]
+      operationId: renameInstance
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [displayName]
+              properties:
+                displayName:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+      responses:
+        "204":
+          description: Display name updated and audited.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/instances/{instanceId}/configuration:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+    patch:
+      tags: [lifecycle]
+      operationId: reconfigureInstance
+      description: |
+        Adjust the hardware, network and publishing configuration of an existing
+        instance. The change is persisted and the operation that applies it is
+        scheduled in the same transaction, so a stored configuration is never
+        left waiting for a runtime that never picked it up.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InstanceConfigurationPatch"
+      responses:
+        "202":
+          description: Configuration stored and the applying operation scheduled.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconfigureResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/instances/{instanceId}/operations:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+    get:
+      tags: [lifecycle]
+      operationId: listInstanceOperations
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/OperationStatus"
+        - $ref: "#/components/parameters/OperationType"
+        - $ref: "#/components/parameters/ListLimit"
+        - $ref: "#/components/parameters/ListOffset"
+      responses:
+        "200":
+          description: Newest durable operations for one instance.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/instances/{instanceId}/actions/{action}:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+      - name: action
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [start, stop, reset, rebuild, delete]
+    post:
+      tags: [lifecycle]
+      operationId: scheduleInstanceAction
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                resetData:
+                  type: boolean
+                  default: false
+                  description: |
+                    Valid only for rebuild. Rebuild recreates the container from the
+                    instance's existing immutable image/resource/proxy selection.
+                    Image or profile switching is not supported by this endpoint.
+      responses:
+        "202":
+          description: Lifecycle operation accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationTicket"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/instances/{instanceId}/lease/renew:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+    post:
+      tags: [lifecycle]
+      operationId: renewInstanceLease
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ttlSeconds]
+              properties:
+                ttlSeconds:
+                  type: integer
+                  format: int64
+                  minimum: 1
+      responses:
+        "204":
+          description: Lease renewed within its immutable maximum expiry.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/instances/{instanceId}/purge:
+    parameters:
+      - $ref: "#/components/parameters/InstanceId"
+    post:
+      tags: [lifecycle]
+      operationId: purgeInstance
+      description: >-
+        Removes a deleted instance's record together with its operation
+        history. A deleted instance keeps its row, and that row keeps its
+        catalog image referenced; purging is what lets the image be deleted.
+        Refused unless the instance is observed and desired deleted, has no
+        operation in flight (INSTANCE_BUSY) and every quarantine of its data
+        is cleaned (INSTANCE_CLEANUP_PENDING). The audit log is kept and gains
+        an instance.purged event.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      responses:
+        "200":
+          description: The record is gone.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [instanceId, status]
+                properties:
+                  instanceId:
+                    $ref: "#/components/schemas/Identifier"
+                  status:
+                    type: string
+                    enum: [purged]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/operations/{operationId}:
+    parameters:
+      - $ref: "#/components/parameters/OperationId"
+    get:
+      tags: [lifecycle]
+      operationId: getOperation
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Durable operation checkpoint and result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Operation"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/v1/operations:
+    get:
+      tags: [lifecycle]
+      operationId: listOperations
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: instanceId
+          in: query
+          schema:
+            $ref: "#/components/schemas/Identifier"
+        - $ref: "#/components/parameters/OperationStatus"
+        - $ref: "#/components/parameters/OperationType"
+        - $ref: "#/components/parameters/ListLimit"
+        - $ref: "#/components/parameters/ListOffset"
+      responses:
+        "200":
+          description: Filtered durable operations ordered newest first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/operations/{operationId}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/OperationId"
+    post:
+      tags: [lifecycle]
+      operationId: cancelOperation
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      responses:
+        "204":
+          description: Cancellation recorded only before the initial queued operation starts; no running or partially executed external step is cancelable.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/quarantines/{quarantineId}/requeue:
+    parameters:
+      - name: quarantineId
+        in: path
+        required: true
+        schema:
+          $ref: "#/components/schemas/Identifier"
+    post:
+      tags: [lifecycle]
+      operationId: requeueQuarantineCleanup
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [confirm, resetFailureBudget]
+              properties:
+                confirm:
+                  type: string
+                  description: Must exactly equal quarantineId.
+                resetFailureBudget:
+                  type: boolean
+      responses:
+        "204":
+          description: Failed cleanup requeued after explicit confirmation.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/quarantines:
+    get:
+      tags: [lifecycle]
+      operationId: listQuarantines
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [reserved, moved, cleaning, cleaned, failed]
+        - $ref: "#/components/parameters/ListLimit"
+      responses:
+        "200":
+          description: Quarantine ledger entries for inspection and recovery.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quarantines]
+                properties:
+                  quarantines:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Quarantine"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/audit:
+    get:
+      tags: [lifecycle]
+      operationId: listAuditEvents
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/ListLimit"
+      responses:
+        "200":
+          description: Newest immutable audit events.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [events]
+                properties:
+                  events:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/AuditEvent"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/catalog:
+    get:
+      tags: [catalog]
+      operationId: getCatalog
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Versioned image, resource, and proxy profiles.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Catalog"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/catalog/image-candidates:
+    get:
+      tags: [catalog]
+      operationId: listImageCandidates
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Docker images available for explicit catalog import.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [candidates]
+                properties:
+                  candidates:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ImageCandidate"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/catalog/redroid-images:
+    get:
+      tags: [catalog]
+      operationId: listRedroidImages
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Supported Redroid releases merged with local download and catalog state.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [images]
+                properties:
+                  images:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RedroidImage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/catalog/redroid-images/remove:
+    post:
+      tags: [catalog]
+      operationId: removeLocalRedroidImage
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reference]
+              properties:
+                reference:
+                  type: string
+                  description: >-
+                    A local image in redroid/redroid (pulled from the registry)
+                    or in redroid-cloud/redroid (built on this host by
+                    third_party/redroid/build.sh). Images belonging to any other
+                    repository are refused.
+                  example: redroid/redroid:15.0.0-latest
+      responses:
+        "200":
+          description: The unimported local Docker image was removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reference, status]
+                properties:
+                  reference:
+                    type: string
+                  status:
+                    type: string
+                    enum: [removed]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/catalog/image-builds:
+    get:
+      tags: [catalog]
+      operationId: listImageBuilds
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Builds this Controller process has run, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [builds]
+                properties:
+                  builds:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ImageBuild"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [catalog]
+      operationId: startImageBuild
+      description: >-
+        Builds the identity image on top of a local reDroid image and, with
+        withGms, the GMS image on top of that. Answers immediately: a GMS build
+        moves about a gigabyte and takes minutes. Progress is read back from the
+        GET on this path. The catalog is not touched: the products appear among
+        the local images, and an operator imports the ones instances should
+        use.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [base, version, revision]
+              properties:
+                base:
+                  type: string
+                  description: >-
+                    A digest-pinned image already on this host. A floating tag
+                    is refused: it would make the result unreproducible and
+                    silently different from the image the catalog approved.
+                  pattern: "^[A-Za-z0-9][A-Za-z0-9._/-]*@sha256:[a-f0-9]{64}$"
+                version:
+                  type: string
+                  pattern: "^[0-9]+(\\.[0-9]+){0,2}$"
+                  example: "14.0.0"
+                revision:
+                  type: integer
+                  minimum: 1
+                  maximum: 999
+                withGms:
+                  type: boolean
+                  default: false
+                gmsFallback:
+                  type: boolean
+                  default: false
+                  description: >-
+                    Accept the newest GApps payload published for this
+                    architecture when none targets this Android release.
+                    Without it such a build is refused: MindTheGapps is
+                    published per Android version, and a substitute produces an
+                    image that boots and looks right while mismatching the
+                    permission allowlists and overlays of the release it runs
+                    on.
+      responses:
+        "202":
+          description: The build was accepted, or one for this tag is running.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImageBuild"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/catalog/gms-payloads:
+    get:
+      tags: [catalog]
+      operationId: listGmsPayloads
+      description: >-
+        What MindTheGapps publishes, per architecture and Android release. The
+        console needs it to decide whether a GMS build can be offered at all;
+        hardcoding the upstream matrix in the web app would be a second copy to
+        drift. `pinned` false means the table names a release whose checksum
+        nobody has recorded yet, and a build using it is refused. With base
+        and version, the response also carries the resolution for that base,
+        which may inspect the image (an unstarted container, removed at once;
+        the answer is cached per digest).
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: base
+          in: query
+          required: false
+          description: A digest-pinned local image. Requires version.
+          schema:
+            type: string
+            pattern: "^[A-Za-z0-9][A-Za-z0-9._/-]*@sha256:[a-f0-9]{64}$"
+        - name: version
+          in: query
+          required: false
+          description: The version segment the build would use. Requires base.
+          schema:
+            type: string
+            pattern: "^[0-9]+(\\.[0-9]+){0,2}$"
+      responses:
+        "200":
+          description: The published payload matrix.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [architectures, newest]
+                properties:
+                  architectures:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        $ref: "#/components/schemas/GmsPayload"
+                  newest:
+                    type: object
+                    additionalProperties:
+                      type: string
+                  resolution:
+                    $ref: "#/components/schemas/GmsPayloadResolution"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/catalog/image-builds/cancel:
+    post:
+      tags: [catalog]
+      operationId: cancelImageBuild
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tag]
+              properties:
+                tag:
+                  type: string
+      responses:
+        "202":
+          description: Cancellation accepted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tag, status]
+                properties:
+                  tag:
+                    type: string
+                  status:
+                    type: string
+                    enum: [canceling]
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/catalog/proxy-checks:
+    post:
+      tags: [catalog]
+      operationId: checkProxyProfile
+      description: >-
+        Probes one network profile's upstream from the Controller host - the
+        same host the proxy router runs on - by opening a TLS session to a
+        probe target through it. The body carries the profile's values rather
+        than its id so an unsaved form can be tested. An unreachable upstream is
+        a 200 with reachable=false; only a profile that cannot be probed at all
+        is a 400. Nothing is written, and no credentials are involved.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode:
+                  type: string
+                  enum: [none, http, socks5]
+                host:
+                  type: string
+                  description: Required unless the mode is none.
+                port:
+                  type: integer
+                  minimum: 1
+                  maximum: 65535
+      responses:
+        "200":
+          description: The probe ran; reachable says what it found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProxyCheck"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/catalog/image-pulls:
+    post:
+      tags: [catalog]
+      operationId: pullRedroidImage
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reference]
+              properties:
+                reference:
+                  type: string
+                  example: redroid/redroid:15.0.0-latest
+      responses:
+        "200":
+          description: Image was already available locally.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImagePull"
+        "202":
+          description: Background image download accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImagePull"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /api/v1/catalog/image-pulls/cancel:
+    post:
+      tags: [catalog]
+      operationId: cancelRedroidImagePull
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reference]
+              properties:
+                reference:
+                  type: string
+                  example: redroid/redroid:15.0.0-latest
+      responses:
+        "202":
+          description: Running image download cancellation accepted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImagePull"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/catalog/images/{catalogId}:
+    put:
+      tags: [catalog]
+      operationId: upsertImage
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Image"
+      responses:
+        "204":
+          description: Image catalog entry upserted and audited.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    delete:
+      tags: [catalog]
+      operationId: deleteImage
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      responses:
+        "204":
+          description: Unreferenced image catalog entry deleted and audited.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/catalog/resource-profiles/{catalogId}:
+    put:
+      tags: [catalog]
+      operationId: upsertResourceProfile
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceProfile"
+      responses:
+        "204":
+          description: Resource profile upserted and audited.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    delete:
+      tags: [catalog]
+      operationId: deleteResourceProfile
+      description: >-
+        Deletes a hardware profile nothing live references. An instance reads
+        its CPU, memory and boot settings back through its profile except where
+        an operator overrode them, so a profile still in use is refused with 409
+        rather than leaving those instances unresolvable. Instances that are
+        already deleted do not count.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      responses:
+        "204":
+          description: Unreferenced resource profile deleted and audited.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/catalog/proxy-profiles/{catalogId}:
+    put:
+      tags: [catalog]
+      operationId: upsertProxyProfile
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProxyProfile"
+      responses:
+        "204":
+          description: Proxy profile saved.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    delete:
+      tags: [catalog]
+      operationId: deleteProxyProfile
+      description: >-
+        Deletes a network profile nothing references. An instance whose profile
+        vanished would be routed by a rule the router can no longer render, and
+        the router fails closed - so a profile still in use is refused with 409
+        rather than leaving instances quietly cut off.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      responses:
+        "204":
+          description: Unreferenced proxy profile deleted and audited.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/catalog/device-profiles/{catalogId}:
+    put:
+      tags: [catalog]
+      operationId: upsertDeviceProfile
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/PlatformActor"
+        - $ref: "#/components/parameters/PlatformSource"
+        - $ref: "#/components/parameters/PlatformCorrelationId"
+        - $ref: "#/components/parameters/PlatformTimestamp"
+        - $ref: "#/components/parameters/PlatformSignature"
+        - $ref: "#/components/parameters/CatalogId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeviceProfile"
+      responses:
+        "204":
+          description: Device profile saved.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/v1/dashboard:
+    get:
+      tags: [dashboard]
+      operationId: getDashboard
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Sanitized service, capacity, allocation, instance, and exception summary.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+    PlatformActor:
+      name: X-Redroid-Actor
+      in: header
+      required: false
+      description: Platform user identifier. All five X-Redroid identity headers are required together and accepted only with a valid signature.
+      schema:
+        $ref: "#/components/schemas/Identifier"
+    PlatformSource:
+      name: X-Redroid-Source
+      in: header
+      required: false
+      schema:
+        type: string
+        enum: [platform]
+    PlatformCorrelationId:
+      name: X-Redroid-Correlation-Id
+      in: header
+      required: false
+      schema:
+        $ref: "#/components/schemas/Identifier"
+    PlatformTimestamp:
+      name: X-Redroid-Timestamp
+      in: header
+      required: false
+      schema:
+        type: string
+        format: date-time
+    PlatformSignature:
+      name: X-Redroid-Signature
+      in: header
+      required: false
+      description: Lowercase hex HMAC-SHA256 over timestamp, method, request-target, actor, source, and correlation ID separated by newlines.
+      schema:
+        type: string
+        pattern: "^[0-9a-f]{64}$"
+    InstanceId:
+      name: instanceId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+    OperationId:
+      name: operationId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+    CatalogId:
+      name: catalogId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Identifier"
+    ListLimit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 1000
+        default: 100
+    ListOffset:
+      name: offset
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    OperationStatus:
+      name: status
+      in: query
+      required: false
+      schema:
+        type: string
+        enum: [queued, running, retry, succeeded, failed, canceled]
+    OperationType:
+      name: type
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+          [create, start, stop, reset, rebuild, reconfigure, delete, reclaim]
+  responses:
+    BadRequest:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Bearer token is absent or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Target does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Idempotency, capacity, catalog, or lifecycle state conflict.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unavailable:
+      description: A required local dependency is unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Identifier:
+      type: string
+      pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+        observationOnly:
+          type: boolean
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+    CreateInstance:
+      type: object
+      additionalProperties: false
+      required: [imageId, resourceProfileId, publish]
+      properties:
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: User-facing instance name. The Controller generates a fallback when omitted.
+        imageId:
+          $ref: "#/components/schemas/Identifier"
+        resourceProfileId:
+          $ref: "#/components/schemas/Identifier"
+        proxyProfileId:
+          $ref: "#/components/schemas/Identifier"
+        deviceProfileId:
+          $ref: "#/components/schemas/Identifier"
+        publish:
+          type: boolean
+          description: >-
+            Connect the instance to the provider adb server (5038) once Android
+            is ready. Answered with 409 PUBLICATION_DISABLED when the
+            Controller runs with publication turned off.
+        automaticReclaim:
+          type: boolean
+          default: false
+          description: Create an expiring lease and automatically reclaim the instance.
+        ttlSeconds:
+          type: integer
+          format: int64
+          minimum: 1
+    ProvisionResult:
+      allOf:
+        - $ref: "#/components/schemas/Reservation"
+        - type: object
+          properties:
+            leaseExpiresAt:
+              type: string
+              format: date-time
+            leaseMaxAt:
+              type: string
+              format: date-time
+    Reservation:
+      type: object
+      required:
+        [
+          instanceId,
+          displayName,
+          operationId,
+          logicalSerial,
+          adbPort,
+          dataPath,
+          projectId,
+          reused,
+        ]
+      properties:
+        instanceId:
+          $ref: "#/components/schemas/Identifier"
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        operationId:
+          $ref: "#/components/schemas/Identifier"
+        logicalSerial:
+          $ref: "#/components/schemas/Identifier"
+        adbPort:
+          type: integer
+        dataPath:
+          type: string
+        projectId:
+          type: integer
+        reused:
+          type: boolean
+    Instance:
+      type: object
+      required:
+        - id
+        - displayName
+        - logicalSerial
+        - desiredState
+        - observedState
+        - healthState
+        - publicationState
+        - publish
+        - adbPort
+        - dataPath
+        - projectId
+        - updatedAt
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        logicalSerial:
+          type: string
+        desiredState:
+          type: string
+        observedState:
+          type: string
+        healthState:
+          type: string
+        publicationState:
+          type: string
+          enum: [unpublished, publishing, published]
+        publish:
+          type: boolean
+        imageId:
+          $ref: "#/components/schemas/Identifier"
+        androidRelease:
+          type: string
+        apiLevel:
+          type: integer
+        resourceProfileId:
+          $ref: "#/components/schemas/Identifier"
+        proxyProfileId:
+          $ref: "#/components/schemas/Identifier"
+        deviceProfileId:
+          $ref: "#/components/schemas/Identifier"
+        deviceIdentity:
+          $ref: "#/components/schemas/DeviceIdentity"
+        cpuMillicores:
+          type: integer
+          format: int64
+        memoryBytes:
+          type: integer
+          format: int64
+        memorySwapBytes:
+          type: integer
+          format: int64
+        pidsLimit:
+          type: integer
+          format: int64
+        diskBytes:
+          type: integer
+          format: int64
+        inodeLimit:
+          type: integer
+          format: int64
+        bootProfile:
+          $ref: "#/components/schemas/BootProfile"
+        hardwareCustomized:
+          type: boolean
+          description: |
+            The instance carries at least one per-instance hardware override and
+            no longer follows every value of its resource profile.
+        configuredAt:
+          type: string
+          format: date-time
+          description: When the instance configuration was last changed.
+        adbPort:
+          type: integer
+        dataPath:
+          type: string
+        projectId:
+          type: integer
+        leaseStatus:
+          type: string
+          enum: [active, grace, reclaiming, reclaimed]
+        leaseExpiresAt:
+          type: string
+          format: date-time
+        leaseMaxAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    OperationTicket:
+      type: object
+      required: [operationId, instanceId, type, status, reused]
+      properties:
+        operationId:
+          $ref: "#/components/schemas/Identifier"
+        instanceId:
+          $ref: "#/components/schemas/Identifier"
+        type:
+          type: string
+        status:
+          type: string
+        reused:
+          type: boolean
+    Operation:
+      type: object
+      required:
+        [
+          id,
+          instanceId,
+          type,
+          status,
+          currentStep,
+          stepIndex,
+          attempt,
+          maxAttempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        instanceId:
+          $ref: "#/components/schemas/Identifier"
+        type:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, retry, succeeded, failed, canceled]
+        currentStep:
+          type: string
+        stepIndex:
+          type: integer
+        attempt:
+          type: integer
+        maxAttempts:
+          type: integer
+        lastErrorCode:
+          type: string
+        lastErrorDetail:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    OperationPage:
+      type: object
+      required: [operations, total, limit, offset]
+      properties:
+        operations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Operation"
+        total:
+          type: integer
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+        offset:
+          type: integer
+          minimum: 0
+    Dashboard:
+      type: object
+      required:
+        [
+          generatedAt,
+          observationOnly,
+          services,
+          capacity,
+          pools,
+          instances,
+          operations,
+          exceptions,
+        ]
+      properties:
+        generatedAt:
+          type: string
+          format: date-time
+        observationOnly:
+          type: boolean
+        version:
+          type: string
+        services:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/ServiceHealth"
+        capacity:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/CapacityValue"
+        pools:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/CapacityValue"
+        instances:
+          type: object
+          additionalProperties:
+            type: integer
+        operations:
+          type: object
+          additionalProperties:
+            type: integer
+        exceptions:
+          type: object
+          required: [findings, failedOperations, failedQuarantines]
+          properties:
+            findings:
+              type: integer
+            failedOperations:
+              type: integer
+            failedQuarantines:
+              type: integer
+    ServiceHealth:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unavailable, disabled, unknown]
+        detail:
+          type: string
+    CapacityValue:
+      type: object
+      required: [used, total, reserved, usable, available]
+      properties:
+        used:
+          type: integer
+          format: int64
+        total:
+          type: integer
+          format: int64
+        reserved:
+          type: integer
+          format: int64
+        usable:
+          type: integer
+          format: int64
+        available:
+          type: integer
+          format: int64
+    InstanceConfigurationPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: |
+        Partial configuration change. An omitted field keeps the value the
+        instance runs today. Identity, allocation and the Android image are not
+        part of this surface: they cannot change without becoming a different
+        instance.
+      properties:
+        resetToProfile:
+          type: boolean
+          description: |
+            Drop every per-instance hardware override first, so the remaining
+            fields apply on top of the resource profile the instance was
+            created from.
+        cpuMillicores:
+          type: integer
+          format: int64
+          description: Whole cores only; must be a multiple of 1000.
+        memoryBytes:
+          type: integer
+          format: int64
+        memorySwapBytes:
+          type: integer
+          format: int64
+        pidsLimit:
+          type: integer
+          format: int64
+        diskBytes:
+          type: integer
+          format: int64
+          description: |
+            XFS project quota. It may only grow: the Controller cannot see how
+            much of the volume is written, so shrinking is offered through reset.
+        inodeLimit:
+          type: integer
+          format: int64
+          description: Inode quota. May only grow, for the same reason as diskBytes.
+        bootProfile:
+          $ref: "#/components/schemas/BootProfile"
+        proxyProfileId:
+          type: string
+          description: |
+            Enabled proxy profile to attach, or an empty string for direct
+            networking.
+        publish:
+          type: boolean
+    ConfigurationChange:
+      type: object
+      required: [runtime, quota, publication]
+      description: How the accepted change reaches the instance.
+      properties:
+        runtime:
+          type: boolean
+          description: |
+            A container-time setting moved (CPU, memory, swap, PID limit, boot
+            profile or proxy); the container is recreated with the data volume
+            kept.
+        quota:
+          type: boolean
+          description: Disk or inode quota moved; the XFS project quota is reapplied.
+        publication:
+          type: boolean
+          description: Device publishing moved; handled without touching the container.
+    InstanceConfiguration:
+      type: object
+      required: [hardware, proxyProfileId, publish]
+      properties:
+        hardware:
+          type: object
+          required:
+            [
+              cpuMillicores,
+              memoryBytes,
+              memorySwapBytes,
+              pidsLimit,
+              diskBytes,
+              inodeLimit,
+              bootProfile,
+            ]
+          properties:
+            cpuMillicores:
+              type: integer
+              format: int64
+            memoryBytes:
+              type: integer
+              format: int64
+            memorySwapBytes:
+              type: integer
+              format: int64
+            pidsLimit:
+              type: integer
+              format: int64
+            diskBytes:
+              type: integer
+              format: int64
+            inodeLimit:
+              type: integer
+              format: int64
+            bootProfile:
+              $ref: "#/components/schemas/BootProfile"
+        proxyProfileId:
+          type: string
+        publish:
+          type: boolean
+    ReconfigureResult:
+      type: object
+      required: [instanceId, configuration, change]
+      properties:
+        instanceId:
+          $ref: "#/components/schemas/Identifier"
+        configuration:
+          $ref: "#/components/schemas/InstanceConfiguration"
+        change:
+          $ref: "#/components/schemas/ConfigurationChange"
+        operation:
+          $ref: "#/components/schemas/OperationTicket"
+          description: |
+            Absent when the change needed no runtime work, which happens only
+            for a publishing change on a stopped instance.
+    BootProfile:
+      type: object
+      additionalProperties: false
+      required: [width, height, dpi, fps, gpuMode]
+      properties:
+        width:
+          type: integer
+          minimum: 1
+        height:
+          type: integer
+          minimum: 1
+        dpi:
+          type: integer
+          minimum: 1
+        fps:
+          type: integer
+          minimum: 1
+        gpuMode:
+          type: string
+          enum: [guest, host]
+    Image:
+      type: object
+      additionalProperties: false
+      required:
+        [id, name, androidRelease, apiLevel, imageDigest, architecture, status]
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        androidRelease:
+          type: string
+        apiLevel:
+          type: integer
+          minimum: 1
+        imageDigest:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9._/-]*@sha256:[a-f0-9]{64}$"
+        architecture:
+          type: string
+          enum: [amd64, arm64]
+        minimumKernel:
+          type: string
+        hasIdentityLayer:
+          type: boolean
+          default: false
+          description: >-
+            Whether this image carries the init hooks and resetprop applet built
+            by third_party/redroid/. It cannot be inferred from a digest, so an
+            operator states it when cataloguing the image. A profile whose
+            values the container command line cannot carry is refused on an
+            image without it, rather than silently degraded.
+        status:
+          type: string
+          enum: [testing, approved, deprecated, blocked]
+        instanceCount:
+          type: integer
+          minimum: 0
+    ResourceProfile:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          id,
+          name,
+          cpuMillicores,
+          memoryBytes,
+          memorySwapBytes,
+          pidsLimit,
+          diskBytes,
+          inodeLimit,
+          bootProfile,
+          status,
+        ]
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        cpuMillicores:
+          type: integer
+          format: int64
+          minimum: 1000
+          multipleOf: 1000
+        memoryBytes:
+          type: integer
+          format: int64
+          minimum: 1
+        memorySwapBytes:
+          type: integer
+          format: int64
+          minimum: 1
+        pidsLimit:
+          type: integer
+          format: int64
+          minimum: 1
+        diskBytes:
+          type: integer
+          format: int64
+          minimum: 1
+        inodeLimit:
+          type: integer
+          format: int64
+          minimum: 1
+        bootProfile:
+          $ref: "#/components/schemas/BootProfile"
+        status:
+          type: string
+          enum: [approved, deprecated, blocked]
+    ProxyProfile:
+      type: object
+      additionalProperties: false
+      required: [id, mode, config, status]
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        name:
+          type: string
+          maxLength: 80
+          description: >-
+            Display name, free to change at any time - instances reference the
+            id, not this. The Controller falls back to the id when it is
+            omitted, so a caller that predates the field still writes a profile
+            the console can render.
+        mode:
+          type: string
+          enum: [none, http, socks5]
+        config:
+          $ref: "#/components/schemas/ProxyConfig"
+        status:
+          type: string
+          enum: [enabled, disabled]
+    ImageBuild:
+      type: object
+      additionalProperties: false
+      required: [tag, base, version, revision, withGms, status, startedAt, updatedAt]
+      properties:
+        tag:
+          type: string
+          description: The identity image's tag, which also keys the build.
+        base:
+          type: string
+        version:
+          type: string
+        revision:
+          type: integer
+        withGms:
+          type: boolean
+        status:
+          type: string
+          enum: [running, succeeded, failed, canceled]
+        phase:
+          type: string
+          enum: [fetch_magisk, build_identity, fetch_gapps, build_gms]
+        detail:
+          type: string
+          description: The builder's own last line of output.
+        startedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        lastError:
+          type: string
+        artifacts:
+          type: array
+          items:
+            $ref: "#/components/schemas/ImageBuildProduct"
+    GmsPayload:
+      type: object
+      additionalProperties: false
+      required: [androidRelease, version, pinned]
+      properties:
+        androidRelease:
+          type: string
+        version:
+          type: string
+        pinned:
+          type: boolean
+    ImageBuildProduct:
+      type: object
+      additionalProperties: false
+      description: >-
+        An image a build left on the host. Builds do not publish: an operator
+        imports the image, which gives it an opaque catalog id of its own.
+      required: [tag, digest, hasGms]
+      properties:
+        tag:
+          type: string
+        digest:
+          type: string
+        hasGms:
+          type: boolean
+        gappsVersion:
+          type: string
+        gappsMatched:
+          type: boolean
+        gappsTranslated:
+          type: boolean
+          description: >-
+            The payload is arm64 on an x86_64 image and runs through the
+            image's own NDK translation (libndk_translation.so). It still
+            counts as matched; it costs about 0.8 GiB more idle memory.
+    GmsPayloadResolution:
+      type: object
+      additionalProperties: false
+      required: [base, architecture, androidRelease, kind]
+      description: >-
+        What a GMS build from one base image would use. kind is match (a
+        payload for the image's own architecture and release), translated (an
+        x86_64 image carrying libndk_translation.so gets the arm64 payload for
+        its release), substitute (no match; the newest payload for the image's
+        architecture, only with gmsFallback), unpinned (the matching row has no
+        checksum yet, so the build is refused) or none.
+      properties:
+        base:
+          type: string
+        architecture:
+          type: string
+          enum: [x86_64, arm64-v8a]
+        androidRelease:
+          type: string
+        translation:
+          type: boolean
+          description: >-
+            Present for x86_64 bases only: whether
+            /system/lib64/libndk_translation.so exists in the image. Checked on
+            the file itself - reDroid 16 advertises a native bridge in its
+            properties that it does not ship.
+        kind:
+          type: string
+          enum: [match, translated, substitute, unpinned, none]
+        version:
+          type: string
+        payloadArchitecture:
+          type: string
+          enum: [x86_64, arm64-v8a]
+    ProxyCheck:
+      type: object
+      additionalProperties: false
+      required: [reachable, latencyMs, target, checkedAt]
+      properties:
+        reachable:
+          type: boolean
+        latencyMs:
+          type: integer
+          format: int64
+        target:
+          type: string
+          description: The host:port the probe opened a TLS session to.
+        failure:
+          type: string
+          enum:
+            [
+              INVALID_REQUEST,
+              PROXY_UNREACHABLE,
+              PROXY_REJECTED,
+              TARGET_UNREACHABLE,
+              HANDSHAKE_FAILED,
+              TIMED_OUT,
+            ]
+        detail:
+          type: string
+        egress:
+          $ref: "#/components/schemas/ProxyEgress"
+        egressDetail:
+          type: string
+          description: >-
+            Why the egress lookup produced nothing. Present only when the probe
+            succeeded and the lookup did not; it never makes reachable false.
+        checkedAt:
+          type: string
+          format: date-time
+    ProxyEgress:
+      type: object
+      additionalProperties: false
+      description: >-
+        The public address a reachable upstream's traffic leaves from, as
+        ipinfo.io reports it when asked through that upstream.
+      required: [ip]
+      properties:
+        ip:
+          type: string
+        hostname:
+          type: string
+        city:
+          type: string
+        region:
+          type: string
+        country:
+          type: string
+        loc:
+          type: string
+        org:
+          type: string
+        postal:
+          type: string
+        timezone:
+          type: string
+    ProxyConfig:
+      type: object
+      additionalProperties: false
+      properties:
+        host:
+          type: string
+          description: Upstream proxy hostname or IP address. No credentials.
+        port:
+          type: integer
+          minimum: 1
+          maximum: 65535
+        bypassHosts:
+          type: array
+          items:
+            type: string
+          description: Host patterns that connect without the proxy.
+    DeviceProfile:
+      type: object
+      additionalProperties: false
+      required: [id, name, spec, status]
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        spec:
+          $ref: "#/components/schemas/DeviceProfileSpec"
+        status:
+          type: string
+          enum: [approved, deprecated, blocked]
+          description: >-
+            Profiles seeded by the Controller ship as blocked. A model paired
+            with the wrong build ID is itself a detectable inconsistency, so a
+            profile has to be checked against a real device before an instance
+            may boot with it.
+    DeviceProfileSpec:
+      type: object
+      additionalProperties: false
+      description: >-
+        The build.prop fields an instance claims. A value containing a space
+        cannot ride the container command line - reDroid truncates there and no
+        escape works - so a profile that uses one only runs on an image carrying
+        the identity layer, and creating an instance from it on a stock image is
+        refused rather than silently degraded. The fingerprint is derived from
+        these fields rather than carried, so it cannot disagree with them.
+      required:
+        [
+          brand,
+          manufacturer,
+          model,
+          device,
+          productName,
+          androidRelease,
+          buildId,
+          incremental,
+          securityPatch,
+          serialCharset,
+          serialLength,
+        ]
+      properties:
+        brand:
+          $ref: "#/components/schemas/DevicePropValue"
+        manufacturer:
+          $ref: "#/components/schemas/DevicePropValue"
+        model:
+          $ref: "#/components/schemas/DevicePropValue"
+        device:
+          $ref: "#/components/schemas/DevicePropValue"
+        productName:
+          $ref: "#/components/schemas/DevicePropValue"
+        androidRelease:
+          type: string
+          pattern: "^[0-9]+(\\.[0-9]+){0,2}$"
+        buildId:
+          $ref: "#/components/schemas/DevicePropValue"
+        incremental:
+          $ref: "#/components/schemas/DevicePropValue"
+        securityPatch:
+          type: string
+          pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        socManufacturer:
+          $ref: "#/components/schemas/DevicePropValue"
+        socModel:
+          $ref: "#/components/schemas/DevicePropValue"
+        board:
+          $ref: "#/components/schemas/DevicePropValue"
+        platform:
+          $ref: "#/components/schemas/DevicePropValue"
+        hardware:
+          $ref: "#/components/schemas/DevicePropValue"
+          description: >-
+            Becomes ro.hardware and ro.boot.hardware. Only the identity layer
+            can set it; in the boot arguments it leaves surfaceflinger
+            restarting forever, because that is where HAL module names resolve.
+        serialCharset:
+          type: string
+          enum: [hex-upper, alnum-upper, digits]
+        serialLength:
+          type: integer
+          minimum: 6
+          maximum: 24
+        macPrefix:
+          type: string
+          pattern: "^[0-9a-f]{2}(:[0-9a-f]{2}){2}$"
+          description: Vendor OUI. A MAC belonging to no known vendor is itself a signal.
+    DevicePropValue:
+      type: string
+      minLength: 1
+      maxLength: 255
+      pattern: "^[\\x21-\\x7e]([\\x20-\\x7e]*[\\x21-\\x7e])?$"
+      description: >-
+        Printable ASCII, no leading or trailing space. An interior space is
+        allowed but cannot ride the container command line, so a profile that
+        uses one requires an image carrying the identity layer. The ASCII
+        restriction rejects U+00A0, which survives reDroid's parser and renders
+        like a space but fails any equality check against the value it imitates.
+    DeviceIdentity:
+      type: object
+      additionalProperties: false
+      required: [serial, wifiMac, bluetoothMac, androidId, advertisingId]
+      description: >-
+        Identifiers derived once per instance and stable for its whole life. A
+        rebuild reproduces them; regenerating them would look like a hardware
+        swap to whatever the instance is signed in to. The seed they come from
+        is deliberately absent - it is the one value that is not reproducible
+        from the others, and nothing outside the Controller needs it.
+      properties:
+        serial:
+          type: string
+        wifiMac:
+          type: string
+        bluetoothMac:
+          type: string
+        androidId:
+          type: string
+        advertisingId:
+          type: string
+    Catalog:
+      type: object
+      required: [images, resourceProfiles, proxyProfiles, deviceProfiles]
+      properties:
+        images:
+          type: array
+          items:
+            $ref: "#/components/schemas/Image"
+        resourceProfiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/ResourceProfile"
+        proxyProfiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProxyProfile"
+        deviceProfiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeviceProfile"
+    ImageCandidate:
+      type: object
+      required:
+        [reference, digest, repository, tag, architecture, os, sizeBytes]
+      properties:
+        reference:
+          type: string
+        digest:
+          type: string
+        repository:
+          type: string
+        tag:
+          type: string
+        architecture:
+          type: string
+        os:
+          type: string
+        sizeBytes:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+          format: date-time
+        inferredAndroidRelease:
+          type: string
+        inferredApiLevel:
+          type: integer
+        alreadyCataloged:
+          type: boolean
+        importable:
+          type: boolean
+    RedroidImage:
+      type: object
+      required:
+        [
+          reference,
+          digest,
+          repository,
+          tag,
+          architecture,
+          os,
+          sizeBytes,
+          lastUpdatedAt,
+          inferredAndroidRelease,
+          inferredApiLevel,
+          downloadStatus,
+          alreadyCataloged,
+          importable,
+        ]
+      properties:
+        reference:
+          type: string
+        digest:
+          type: string
+        repository:
+          type: string
+        tag:
+          type: string
+        architecture:
+          type: string
+        os:
+          type: string
+        sizeBytes:
+          type: integer
+          format: int64
+        lastUpdatedAt:
+          type: string
+          format: date-time
+        inferredAndroidRelease:
+          type: string
+        inferredApiLevel:
+          type: integer
+        downloadStatus:
+          type: string
+          enum: [not_downloaded, pulling, downloaded, failed]
+        alreadyCataloged:
+          type: boolean
+        importable:
+          type: boolean
+        downloadedBytes:
+          type: integer
+          format: int64
+        totalBytes:
+          type: integer
+          format: int64
+        downloadSpeedBytesPerSecond:
+          type: integer
+          format: int64
+        lastError:
+          type: string
+    ImagePull:
+      type: object
+      required: [reference, status]
+      properties:
+        reference:
+          type: string
+        status:
+          type: string
+          enum: [pulling, downloaded, canceled]
+        updatedAt:
+          type: string
+          format: date-time
+    Quarantine:
+      type: object
+      required:
+        [
+          id,
+          operationId,
+          instanceId,
+          quarantinePath,
+          projectId,
+          status,
+          retentionUntil,
+          cleanupAttempt,
+          cleanupMaxAttempts,
+        ]
+      properties:
+        id:
+          $ref: "#/components/schemas/Identifier"
+        operationId:
+          $ref: "#/components/schemas/Identifier"
+        instanceId:
+          $ref: "#/components/schemas/Identifier"
+        quarantinePath:
+          type: string
+        projectId:
+          type: integer
+        status:
+          type: string
+          enum: [reserved, moved, cleaning, cleaned, failed]
+        retentionUntil:
+          type: string
+          format: date-time
+        cleanupAttempt:
+          type: integer
+        cleanupMaxAttempts:
+          type: integer
+        lastError:
+          type: string
+    AuditEvent:
+      type: object
+      required:
+        [
+          id,
+          actor,
+          source,
+          action,
+          targetType,
+          targetId,
+          result,
+          event,
+          createdAt,
+        ]
+      properties:
+        id:
+          type: integer
+          format: int64
+        actor:
+          type: string
+        source:
+          type: string
+        action:
+          type: string
+        targetType:
+          type: string
+        targetId:
+          type: string
+        result:
+          type: string
+        event:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+    Inventory:
+      type: object
+      required:
+        [
+          runId,
+          generatedAt,
+          reconciledAt,
+          dockerVersion,
+          dockerApi,
+          counts,
+          containers,
+          findings,
+        ]
+      properties:
+        runId:
+          type: integer
+          format: int64
+        generatedAt:
+          type: string
+          format: date-time
+        reconciledAt:
+          type: string
+          format: date-time
+        dockerVersion:
+          type: string
+        dockerApi:
+          type: string
+        counts:
+          type: object
+        containers:
+          type: array
+          items:
+            type: object
+        findings:
+          type: array
+          items:
+            type: object

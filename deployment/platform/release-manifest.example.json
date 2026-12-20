@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "status": "UNAPPROVED_DRY_RUN",
+  "releaseId": "REPLACE_WITH_RELEASE_ID",
+  "sourceCommit": "REPLACE_WITH_40_HEX_COMMIT",
+  "builtAt": "REPLACE_WITH_UTC_TIMESTAMP",
+  "nodeVersion": "22.x",
+  "pnpmVersion": "10.28.1",
+  "postgresqlMajor": 16,
+  "artifacts": [
+    {
+      "path": "apps/platform-api/dist",
+      "sha256": "REPLACE_WITH_DIRECTORY_MANIFEST_SHA256"
+    },
+    {
+      "path": "apps/platform-api/migrations",
+      "sha256": "REPLACE_WITH_DIRECTORY_MANIFEST_SHA256"
+    },
+    {
+      "path": "apps/web/dist/web",
+      "sha256": "REPLACE_WITH_DIRECTORY_MANIFEST_SHA256"
+    },
+    {
+      "path": "production-dependencies",
+      "sha256": "REPLACE_WITH_LOCKED_DEPENDENCY_MANIFEST_SHA256"
+    }
+  ],
+  "migrations": [
+    "0001_phase1_identity_rbac.sql",
+    "0002_phase1_auth_hardening.sql",
+    "0003_phase2_controller_mutations.sql",
+    "0004_phase3_stf_management.sql",
+    "0005_phase4_remote_core.sql",
+    "0006_phase5_stf_extended.sql"
+  ],
+  "approvals": {
+    "artifactAndSbom": false,
+    "serviceAndGateway": false,
+    "cleanupTopology": false,
+    "postgresBackupRestore": false,
+    "networkAndHeaders": false,
+    "seedSecretDelivery": false,
+    "deploymentWindow": false,
+    "targetExecution": false,
+    "internalEntry": false,
+    "authenticationSafetyRules": false
+  }
+}

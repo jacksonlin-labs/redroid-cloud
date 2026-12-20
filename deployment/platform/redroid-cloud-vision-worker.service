@@ -1,0 +1,19 @@
+[Unit]
+Description=Redroid Cloud vision worker
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/redroid-cloud/vision-worker.env
+# Host network + loopback: the API on this machine uses
+# REDROID_VISION_WORKER_URL=http://127.0.0.1:8090. Named volume only; never bind-mount
+# a developer checkout into the container.
+ExecStart=/usr/bin/docker run --rm --name redroid-cloud-vision-worker --network host -e VISION_WORKER_HOST=127.0.0.1 -e VISION_WORKER_PORT=8090 -e VISION_CONTENT_DIR=/var/lib/redroid-cloud/vision -e OCR_BACKEND_URL -v redroid-cloud-vision-content:/var/lib/redroid-cloud/vision ${VISION_WORKER_IMAGE}
+ExecStop=/usr/bin/docker stop --time 20 redroid-cloud-vision-worker
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

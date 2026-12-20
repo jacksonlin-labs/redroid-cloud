@@ -1,0 +1,10 @@
+# A new file rather than an edit to bootanim.rc. The community approach rewrites
+# bootanim.rc because a full Magisk install needs to run before almost anything
+# else; we only need one applet at two well-defined points, and clobbering a
+# file the platform also writes would put us in a fight we do not need.
+
+on post-fs-data
+    exec -- /system/bin/sh /system/etc/redroid-cloud/apply-identity.sh early
+
+on property:sys.boot_completed=1
+    exec_background -- /system/bin/sh /system/etc/redroid-cloud/apply-identity.sh late

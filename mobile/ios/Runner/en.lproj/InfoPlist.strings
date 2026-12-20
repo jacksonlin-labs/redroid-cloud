@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "Camera access is used to scan the pairing QR code.";
+"NSFaceIDUsageDescription" = "Face ID is used to unlock the app.";

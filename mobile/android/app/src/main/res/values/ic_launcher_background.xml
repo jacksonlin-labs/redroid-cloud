@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RcPalette primary (lib/core/theme/tokens.dart). OEM builds replace the
+         icon through tool/brand/apply.sh. -->
+    <color name="ic_launcher_background">#4F46E5</color>
+</resources>

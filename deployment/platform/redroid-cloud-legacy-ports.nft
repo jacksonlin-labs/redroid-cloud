@@ -1,0 +1,23 @@
+#!/usr/sbin/nft -f
+# Keep the legacy Controller entry off the LAN. See
+# scripts/release/close-legacy-exposure.sh for why the port is here.
+#
+# Loaded at boot by redroid-cloud-legacy-ports.service. The rules used to be
+# added with runtime `nft add` only, so a host reboot on 2026-09-16 dropped them
+# and STF's own UI on :7100 stayed reachable from the LAN until 2026-09-24.
+# STF is gone (SR-T41), so 7100-7120 left the rule; nothing listens there.
+#
+# Declaring then deleting the table makes a reload idempotent: the first line
+# creates it if missing, the second removes whatever is there, and the block
+# below installs the one intended rule set — all in one atomic transaction.
+table inet redroid_legacy_ports
+delete table inet redroid_legacy_ports
+
+table inet redroid_legacy_ports {
+	# priority -5 runs ahead of docker's chains; policy accept leaves every
+	# other port alone.
+	chain input {
+		type filter hook input priority -5; policy accept;
+		iifname != "lo" tcp dport 8088 drop
+	}
+}

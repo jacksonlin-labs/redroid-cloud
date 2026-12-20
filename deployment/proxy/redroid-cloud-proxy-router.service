@@ -1,0 +1,42 @@
+[Unit]
+Description=Redroid instance proxy router (mihomo)
+Documentation=file:///opt/redroid-cloud/docs/platform/11-实例透明代理与出口隔离.md
+After=docker.service redroid-cloud-proxy-netfilter.service
+Requires=docker.service
+Wants=redroid-cloud-proxy-netfilter.service
+
+[Service]
+Type=simple
+User=redroid-cloud-proxy
+Group=redroid-cloud-proxy
+UMask=0027
+EnvironmentFile=/etc/redroid-cloud/proxy.env
+# mihomo will only reload a config from below its own -d directory unless the
+# path is listed here. The Controller renders into /etc, so without this the
+# service starts fine and then rejects every reload with a 400 - which reads
+# like a bad config rather than a path policy.
+Environment=SAFE_PATHS=/etc/redroid-cloud
+ExecStart=/usr/local/bin/mihomo -d /var/lib/redroid-cloud/proxy -f /etc/redroid-cloud/proxy/config.yaml
+# The redir and DNS listeners bind the bridge gateway address, which only exists
+# once Docker has created the network - keep retrying rather than giving up.
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+# redir mode recovers the original destination with SO_ORIGINAL_DST and needs no
+# capability at all. Only a future TPROXY inbound would require CAP_NET_ADMIN.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/redroid-cloud/proxy
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+{
+  "name": "@redroid/platform-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "db:migrate": "pnpm run build && node dist/db/migrate.js",
+    "db:seed": "pnpm run build && node dist/db/seed.js",
+    "db:sync-permissions": "pnpm run build && node dist/db/sync-permissions.js",
+    "db:rollback-seed": "pnpm run build && node dist/db/rollback-seed.js",
+    "db:cleanup-sessions": "pnpm run build && node dist/db/cleanup-sessions.js",
+    "worker": "node dist/automation/worker.js",
+    "openapi": "pnpm run build && node dist/openapi.js && prettier --write openapi.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "check": "pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.127.0",
+    "@hono/node-server": "^1.19.0",
+    "@hono/zod-openapi": "^1.5.1",
+    "@redroid/controller-client": "workspace:*",
+    "@redroid/mcp-tools": "workspace:*",
+    "@redroid/redroid-contract": "workspace:*",
+    "@redroid/shared": "workspace:*",
+    "@redroid/ui-automation": "workspace:*",
+    "argon2": "^0.45.1",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.13.0",
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.10"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "instances": [
+    {
+      "id": "ins-contract",
+      "displayName": "Contract Android 14",
+      "logicalSerial": "rd-contract",
+      "desiredState": "running",
+      "observedState": "available",
+      "healthState": "healthy",
+      "publicationState": "published",
+      "publish": true,
+      "imageId": "android-14",
+      "androidRelease": "14",
+      "apiLevel": 34,
+      "resourceProfileId": "standard",
+      "cpuMillicores": 2000,
+      "memoryBytes": 4294967296,
+      "memorySwapBytes": 4294967296,
+      "pidsLimit": 4096,
+      "diskBytes": 10737418240,
+      "inodeLimit": 100000,
+      "bootProfile": {
+        "width": 1080,
+        "height": 2400,
+        "dpi": 420,
+        "fps": 60,
+        "gpuMode": "guest"
+      },
+      "hardwareCustomized": false,
+      "adbPort": 56000,
+      "dataPath": "/srv/redroid/instances/ins-contract/data",
+      "projectId": 20000,
+      "leaseStatus": "active",
+      "leaseExpiresAt": "2026-08-10T02:00:00Z",
+      "leaseMaxAt": "2026-08-11T00:00:00Z",
+      "updatedAt": "2026-08-10T00:00:00Z"
+    }
+  ]
+}

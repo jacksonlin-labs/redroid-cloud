@@ -1,0 +1,37 @@
+{
+  "protocol": "redroid-control-v1",
+  "client": {
+    "version": 1,
+    "id": "msg_fixture_0001",
+    "sequence": 1,
+    "type": "screen.configure",
+    "payload": {
+      "enabled": true,
+      "width": 720,
+      "height": 1280,
+      "format": "image/jpeg"
+    }
+  },
+  "serverAck": {
+    "version": 1,
+    "type": "command.ack",
+    "replyTo": "msg_fixture_0001",
+    "sequence": 1,
+    "payload": {
+      "accepted": true,
+      "format": "image/jpeg"
+    }
+  },
+  "serverError": {
+    "version": 1,
+    "type": "command.error",
+    "replyTo": "msg_fixture_0001",
+    "sequence": 1,
+    "error": {
+      "code": "PERMISSION_REVOKED",
+      "message": "控制权限已撤销"
+    }
+  },
+  "contentCommitted": false,
+  "ticketTransport": "Sec-WebSocket-Protocol redroid-ticket.<opaque>; never URL/query"
+}

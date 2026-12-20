@@ -1,0 +1,6 @@
+{
+  "appName": "Acme Cloud",
+  "androidApplicationId": "cloud.acme.mobile",
+  "iosBundleId": "cloud.acme.mobile",
+  "defaultServer": null
+}

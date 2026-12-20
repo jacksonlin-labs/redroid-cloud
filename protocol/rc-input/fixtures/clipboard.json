@@ -1,0 +1,26 @@
+[
+  {
+    "name": "clipboard-hello",
+    "direction": "s2c",
+    "hex": "820000000568656c6c6f",
+    "decoded": {
+      "type": "CLIPBOARD",
+      "text": "hello"
+    }
+  },
+  {
+    "name": "clipboard-empty",
+    "direction": "s2c",
+    "hex": "8200000000",
+    "decoded": {
+      "type": "CLIPBOARD",
+      "text": ""
+    }
+  },
+  {
+    "name": "clipboard-truncated",
+    "direction": "s2c",
+    "hex": "82000000056865",
+    "invalid": true
+  }
+]

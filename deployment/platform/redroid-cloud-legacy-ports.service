@@ -1,0 +1,23 @@
+[Unit]
+Description=Drop LAN access to the legacy Controller port
+# nftables.service (disabled on the LAN host today) runs `flush ruleset`; if it
+# is ever enabled this must load after it, not be wiped by it.
+After=nftables.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+ExecStart=/usr/sbin/nft -f /etc/redroid-cloud/legacy-ports.nft
+ExecStop=/usr/sbin/nft delete table inet redroid_legacy_ports
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_NET_ADMIN
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

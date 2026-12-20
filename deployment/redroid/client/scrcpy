@@ -1,0 +1,17 @@
+#!/bin/zsh
+set -euo pipefail
+
+real_scrcpy=/opt/homebrew/bin/scrcpy
+
+for arg in "$@"; do
+  case "$arg" in
+    --audio-codec=*|--audio-encoder=*|--no-audio)
+      exec "$real_scrcpy" "$@"
+      ;;
+  esac
+done
+
+exec "$real_scrcpy" \
+  --audio-codec=aac \
+  --audio-encoder=OMX.google.aac.encoder \
+  "$@"

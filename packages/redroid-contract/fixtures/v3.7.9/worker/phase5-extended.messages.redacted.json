@@ -1,0 +1,36 @@
+{
+  "fixtureVersion": "phase5-v1",
+  "stfVersion": "3.7.9",
+  "source": "live-source-contract-and-redacted-development-probe",
+  "actions": {
+    "logcat": ["logcat.start", "logcat.stop", "logcat.entry"],
+    "screenshot": ["screen.capture"],
+    "filesystem": ["fs.list", "fs.retrieve"],
+    "advancedInput": ["input.keyPress"],
+    "remoteAdb": ["connect.start", "connect.stop"],
+    "reverseForward": [
+      "forward.test",
+      "forward.create",
+      "forward.remove",
+      "device.change"
+    ],
+    "androidReboot": ["device.reboot"],
+    "storeAccount": ["account.get", "account.remove", "account.add"],
+    "settings": [
+      "ringer.get",
+      "ringer.set",
+      "wifi.get",
+      "wifi.set",
+      "bluetooth.get",
+      "bluetooth.set"
+    ]
+  },
+  "baseOff": ["dpad", "run-js", "vnc", "usb", "inspect"],
+  "contentBoundary": {
+    "logcatDeviceClearOnStart": false,
+    "generalAuditPayloads": false,
+    "storeAccountAdd": "vault-required-fail-closed",
+    "fileRoots": ["/storage/emulated/0"]
+  },
+  "redacted": true
+}

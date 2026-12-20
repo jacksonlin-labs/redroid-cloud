@@ -1,0 +1,44 @@
+# Bootstrap / recovery config for the redroid instance proxy router.
+#
+# The Controller OVERWRITES /etc/redroid-cloud/config.yaml from its own embedded
+# template on every render. This file is only what mihomo starts from before the
+# Controller has ever written one, and what you copy back when recovering by hand.
+# It is deliberately fail closed: no instance rule exists, so every managed
+# instance is rejected rather than leaking to a direct egress.
+mode: rule
+log-level: info
+ipv6: false
+external-controller: "127.0.0.1:9900"
+secret: "${REDROID_PROXY_SECRET}"
+
+listeners:
+  # A global `bind-address` does NOT apply to redir inbounds - mihomo falls back
+  # to 127.0.0.1 and the REDIRECT to the bridge gateway never arrives. The listen
+  # address has to be spelled out here.
+  - name: redroid-redir
+    type: redir
+    listen: 172.20.0.1
+    port: 7892
+
+dns:
+  enable: true
+  listen: "172.20.0.1:1053"
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost"
+  default-nameserver:
+    - 223.5.5.5
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+
+proxies: []
+
+rules:
+  - MATCH,REJECT

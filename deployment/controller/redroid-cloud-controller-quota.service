@@ -1,0 +1,35 @@
+[Unit]
+Description=Privileged XFS quota helper for Redroid Controller
+After=local-fs.target
+RequiresMountsFor=/srv/redroid-pilot
+
+[Service]
+Type=simple
+User=root
+Group=redroid-cloud-controller
+UMask=0077
+EnvironmentFile=/etc/redroid-cloud/quota-helper.env
+RuntimeDirectory=redroid-cloud-controller
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/libexec/redroid-cloud-controller-quota
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+# CAP_SYS_ADMIN sets quota limits; CAP_FOWNER sets project IDs; and
+# CAP_DAC_OVERRIDE removes root-owned Android files after marker validation.
+AmbientCapabilities=CAP_SYS_ADMIN CAP_FOWNER CAP_DAC_OVERRIDE
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_FOWNER CAP_DAC_OVERRIDE
+PrivateTmp=true
+PrivateNetwork=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/run/redroid-cloud-controller /srv/redroid-pilot
+
+[Install]
+WantedBy=multi-user.target

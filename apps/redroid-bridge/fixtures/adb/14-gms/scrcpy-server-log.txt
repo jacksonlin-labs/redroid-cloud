@@ -1,0 +1,2 @@
+[server] INFO: Device: [Google] google Pixel 8 (Android 14)
+[server] INFO: Device clipboard set

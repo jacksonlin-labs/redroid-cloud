@@ -1,0 +1,25 @@
+# gralloc.gbm.so divides by a zero bpp for pixel formats it does not know, so
+# the allocator service dies with SIGFPE - once at every boot, and again at
+# runtime on instances with more apps (56001: ten times in two days). init
+# restarts the allocator and everything that declares onrestart on it, but not
+# the codec services: media.codec keeps the proxy it fetched on its first
+# allocation, and from then on every encoder input buffer fails with
+# NO_RESOURCES (Gralloc2's code for a transport error). Web keeps working,
+# because it screenshots through surfaceflinger, which did restart; the App,
+# scrcpy and screenrecord all encode, so they get no video until the instance
+# restarts. MC-T4, docs/mobile/reports/2026-09-29-gralloc-调查.md.
+#
+# Restarting media.codec (the OMX service: OMX.google.h264.encoder is what
+# scrcpy and screenrecord get) when the allocator dies makes it fetch the new
+# one on its next allocation. The name is the same on reDroid 13 and 14
+# (checked on LAN, 2026-09-29).
+#
+# Not media.swcodec, although it holds the same stale proxy: it is what crashes
+# the allocator at boot. Its Codec2 store probes gralloc once, the first time
+# mediaserver builds the codec list, with a format gbm allocates and bpp does
+# not know. A fresh swcodec probes again when mediaserver restarts after the
+# crash, so restarting it here turned one crash per boot into one every five
+# seconds, and the instance never finished booting (measured on LAN).
+
+on property:init.svc.vendor.gralloc-2-0=restarting
+    restart vendor.media.omx

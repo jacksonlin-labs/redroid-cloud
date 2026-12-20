@@ -1,0 +1,16 @@
+[Unit]
+Description=Redroid Phase 6 Alertmanager
+After=docker.service redroid-cloud-observability-alert-evidence.service
+Requires=docker.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/redroid-cloud/observability/images.env
+ExecStart=/usr/bin/docker run --rm --name redroid-cloud-observability-alertmanager --network host -v /etc/redroid-cloud/observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro -v /var/lib/redroid-cloud/observability/alertmanager:/alertmanager ${ALERTMANAGER_IMAGE} --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/alertmanager --web.listen-address=127.0.0.1:9093
+ExecStop=/usr/bin/docker stop --time 20 redroid-cloud-observability-alertmanager
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
